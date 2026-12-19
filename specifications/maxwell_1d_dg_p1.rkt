@@ -1,0 +1,189 @@
+
+#lang racket
+
+(define maxwell-1d
+  (hash
+   'name "maxwell-1d"
+   'coordinates (list `x)
+   'state (list `Ex `Ey `Ez `Bx `By `Bz)
+   'state-assumptions (list)
+   'parameters (list `c)
+   'parameters-assumptions (list `(> c 0.0))
+   'fluxes (list
+            (list 0.0
+                  `(* (* c c) Bz)
+                  `(- (* (* c c) By))
+                  0.0
+                  `(- Ez)
+                  `Ey))
+   'wavespeeds (list
+                (list `(- c)
+                      `(- c)
+                      `c
+                      `c
+                      0.0
+                      0.0))
+   'diffusive-fluxes (list
+                      (list 0.0 0.0 0.0 0.0 0.0 0.0))
+   'sources (list 0.0 0.0 0.0 0.0 0.0 0.0)
+   'source-speeds (list 0.0 0.0 0.0 0.0 0.0 0.0)
+   )
+  )
+
+(define hll-1d
+  (hash
+   'name "hll"
+   'waves (list
+           (let ([flux_Ex_L 0.0]
+                 [flux_Ex_R 0.0]
+                 [flux_Ey_L `(* (* c c) Bz_L)]
+                 [flux_Ey_R `(* (* c c) Bz_R)]
+                 [flux_Ez_L `(- (* (* c c) By_L))]
+                 [flux_Ez_R `(- (* (* c c) By_R))]
+                 [flux_Bx_L 0.0]
+                 [flux_Bx_R 0.0]
+                 [flux_By_L `(- Ez_L)]
+                 [flux_By_R `(- Ez_R)]
+                 [flux_Bz_L `Ey_L]
+                 [flux_Bz_R `Ey_R]
+                 [sl `(- (abs c))]
+                 [sr `(abs c)])
+             (list
+              (list `(+ (* 0.5 (- Ex_R Ex_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ex_R Ex_L))) (- ,flux_Ex_R ,flux_Ex_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- Ey_R Ey_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ey_R Ey_L))) (- ,flux_Ey_R ,flux_Ey_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- Ez_R Ez_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ez_R Ez_L))) (- ,flux_Ez_R ,flux_Ez_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- Bx_R Bx_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Bx_R Bx_L))) (- ,flux_Bx_R ,flux_Bx_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- By_R By_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- By_R By_L))) (- ,flux_By_R ,flux_By_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- Bz_R Bz_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Bz_R Bz_L))) (- ,flux_Bz_R ,flux_Bz_L)) (- ,sr ,sl))))
+              (list `(- (* 0.5 (- Ex_R Ex_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ex_R Ex_L))) (- ,flux_Ex_R ,flux_Ex_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- Ey_R Ey_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ey_R Ey_L))) (- ,flux_Ey_R ,flux_Ey_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- Ez_R Ez_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ez_R Ez_L))) (- ,flux_Ez_R ,flux_Ez_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- Bx_R Bx_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Bx_R Bx_L))) (- ,flux_Bx_R ,flux_Bx_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- By_R By_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- By_R By_L))) (- ,flux_By_R ,flux_By_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- Bz_R Bz_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Bz_R Bz_L))) (- ,flux_Bz_R ,flux_Bz_L)) (- ,sr ,sl))))
+              )
+             )
+           )
+   'speeds (list
+            (let ([sl `(- (abs c))]
+                  [sr `(abs c)])
+              (list sl sr)))
+   )
+  )
+
+(define p1-modal-dg-1d
+  (hash
+   'name "p1-modal-dg"
+   'order 2
+   'basis (list
+           (list
+            1.0
+            `xi))
+   'left-reconstruction (list
+                         (list
+                          `(- Ex_0 Ex_1)
+                          `(- Ey_0 Ey_1)
+                          `(- Ez_0 Ez_1)
+                          `(- Bx_0 Bx_1)
+                          `(- By_0 By_1)
+                          `(- Bz_0 Bz_1)))
+   'right-reconstruction (list
+                          (list
+                           `(+ Ex_0 Ex_1)
+                           `(+ Ey_0 Ey_1)
+                           `(+ Ez_0 Ez_1)
+                           `(+ Bx_0 Bx_1)
+                           `(+ By_0 By_1)
+                           `(+ Bz_0 Bz_1)))
+   'volume-integrals (let ([Ex_minus `(- Ex_0 (* (/ 1.0 (sqrt 3.0)) Ex_1))]
+                           [Ey_minus `(- Ey_0 (* (/ 1.0 (sqrt 3.0)) Ey_1))]
+                           [Ez_minus `(- Ez_0 (* (/ 1.0 (sqrt 3.0)) Ez_1))]
+                           [Bx_minus `(- Bx_0 (* (/ 1.0 (sqrt 3.0)) Bx_1))]
+                           [By_minus `(- By_0 (* (/ 1.0 (sqrt 3.0)) By_1))]
+                           [Bz_minus `(- Bz_0 (* (/ 1.0 (sqrt 3.0)) Bz_1))]
+                           [Ex_plus `(+ Ex_0 (* (/ 1.0 (sqrt 3.0)) Ex_1))]
+                           [Ey_plus `(+ Ey_0 (* (/ 1.0 (sqrt 3.0)) Ey_1))]
+                           [Ez_plus `(+ Ez_0 (* (/ 1.0 (sqrt 3.0)) Ez_1))]
+                           [Bx_plus `(+ Bx_0 (* (/ 1.0 (sqrt 3.0)) Bx_1))]
+                           [By_plus `(+ By_0 (* (/ 1.0 (sqrt 3.0)) By_1))]
+                           [Bz_plus `(+ Bz_0 (* (/ 1.0 (sqrt 3.0)) Bz_1))])
+                       (let ([flux_Ex_minus `0.0]
+                             [flux_Ey_minus `(* (* c c) ,Bz_minus)]
+                             [flux_Ez_minus `(- (* (* c c) ,By_minus))]
+                             [flux_Bx_minus `0.0]
+                             [flux_By_minus `(- ,Ez_minus)]
+                             [flux_Bz_minus `,Ey_minus]
+                             [flux_Ex_plus `0.0]
+                             [flux_Ey_plus `(* (* c c) ,Bz_plus)]
+                             [flux_Ez_plus `(- (* (* c c) ,By_plus))]
+                             [flux_Bx_plus `0.0]
+                             [flux_By_plus `(- ,Ez_plus)]
+                             [flux_Bz_plus `,Ey_plus])
+                         (list
+                          (list
+                           (list
+                            `0.0
+                            `0.0
+                            `0.0
+                            `0.0
+                            `0.0
+                            `0.0)
+                           (list
+                            `(+ ,flux_Ex_minus ,flux_Ex_plus)
+                            `(+ ,flux_Ey_minus ,flux_Ey_plus)
+                            `(+ ,flux_Ez_minus ,flux_Ez_plus)
+                            `(+ ,flux_Bx_minus ,flux_Bx_plus)
+                            `(+ ,flux_By_minus ,flux_By_plus)
+                            `(+ ,flux_Bz_minus ,flux_Bz_plus))))))
+   )
+  )
+
+(define ssp-rk3-1d
+  (hash
+   'name "ssp-rk3"
+   'order 3
+   'stages (list
+            (list
+             (list `(+ Ex0 (* dt Ex0_rhs))
+                   `(+ Ey0 (* dt Ey0_rhs))
+                   `(+ Ez0 (* dt Ez0_rhs))
+                   `(+ Bx0 (* dt Bx0_rhs))
+                   `(+ By0 (* dt By0_rhs))
+                   `(+ Bz0 (* dt Bz0_rhs)))
+             (list `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs))))
+                   `(+ (* 0.75 Ey0) (* 0.25 (+ Ey1 (* dt Ey1_rhs))))
+                   `(+ (* 0.75 Ez0) (* 0.25 (+ Ez1 (* dt Ez1_rhs))))
+                   `(+ (* 0.75 Bx0) (* 0.25 (+ Bx1 (* dt Bx1_rhs))))
+                   `(+ (* 0.75 By0) (* 0.25 (+ By1 (* dt By1_rhs))))
+                   `(+ (* 0.75 Bz0) (* 0.25 (+ Bz1 (* dt Bz1_rhs)))))
+             (list `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ey0) (* (/ 2.0 3.0) (+ Ey2 (* dt Ey2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ez0) (* (/ 2.0 3.0) (+ Ez2 (* dt Ez2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Bx0) (* (/ 2.0 3.0) (+ Bx2 (* dt Bx2_rhs))))
+                   `(+ (* (/ 1.0 3.0) By0) (* (/ 2.0 3.0) (+ By2 (* dt By2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Bz0) (* (/ 2.0 3.0) (+ Bz2 (* dt Bz2_rhs)))))
+             )
+            )
+   'source-stages (list
+                   (list `(+ Ex0 (* dt Ex0_rhs))
+                         `(+ Ey0 (* dt Ey0_rhs))
+                         `(+ Ez0 (* dt Ez0_rhs))
+                         `(+ Bx0 (* dt Bx0_rhs))
+                         `(+ By0 (* dt By0_rhs))
+                         `(+ Bz0 (* dt Bz0_rhs)))
+                   (list `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs))))
+                         `(+ (* 0.75 Ey0) (* 0.25 (+ Ey1 (* dt Ey1_rhs))))
+                         `(+ (* 0.75 Ez0) (* 0.25 (+ Ez1 (* dt Ez1_rhs))))
+                         `(+ (* 0.75 Bx0) (* 0.25 (+ Bx1 (* dt Bx1_rhs))))
+                         `(+ (* 0.75 By0) (* 0.25 (+ By1 (* dt By1_rhs))))
+                         `(+ (* 0.75 Bz0) (* 0.25 (+ Bz1 (* dt Bz1_rhs)))))
+                   (list `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Ey0) (* (/ 2.0 3.0) (+ Ey2 (* dt Ey2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Ez0) (* (/ 2.0 3.0) (+ Ez2 (* dt Ez2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Bx0) (* (/ 2.0 3.0) (+ Bx2 (* dt Bx2_rhs))))
+                         `(+ (* (/ 1.0 3.0) By0) (* (/ 2.0 3.0) (+ By2 (* dt By2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Bz0) (* (/ 2.0 3.0) (+ Bz2 (* dt Bz2_rhs)))))
+                   )
+   )
+  )
+                            

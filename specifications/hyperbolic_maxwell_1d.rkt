@@ -29,12 +29,14 @@
                       `c))
    'diffusive-fluxes (list
                       (list 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0))
+   'sources (list 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0)
+   'source-speeds (list 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0)
    )
   )
 
-(define lax-friedrichs-1d
+(define hll-1d
   (hash
-   'name "lax-friedrichs"
+   'name "hll"
    'waves (list
            (let ([flux_Ex_L `(* (* c c) (* chi phi_L))]
                  [flux_Ex_R `(* (* c c) (* chi phi_R))]
@@ -52,30 +54,32 @@
                  [flux_phi_R `(* chi Ex_R)]
                  [flux_psi_L `(* (* c c) (* gamma Bx_L))]
                  [flux_psi_R `(* (* c c) (* gamma Bx_R))]
-                 [amax `(abs c)])
+                 [sl `(- (abs c))]
+                 [sr `(abs c)])
              (list
-              (list `(* 0.5 (- (- Ex_R Ex_L) (/ (- ,flux_Ex_R ,flux_Ex_L) ,amax)))
-                    `(* 0.5 (- (- Ey_R Ey_L) (/ (- ,flux_Ey_R ,flux_Ey_L) ,amax)))
-                    `(* 0.5 (- (- Ez_R Ez_L) (/ (- ,flux_Ez_R ,flux_Ez_L) ,amax)))
-                    `(* 0.5 (- (- Bx_R Bx_L) (/ (- ,flux_Bx_R ,flux_Bx_L) ,amax)))
-                    `(* 0.5 (- (- By_R By_L) (/ (- ,flux_By_R ,flux_By_L) ,amax)))
-                    `(* 0.5 (- (- Bz_R Bz_L) (/ (- ,flux_Bz_R ,flux_Bz_L) ,amax)))
-                    `(* 0.5 (- (- phi_R phi_L) (/ (- ,flux_phi_R ,flux_phi_L) ,amax)))
-                    `(* 0.5 (- (- psi_R psi_L) (/ (- ,flux_psi_R ,flux_psi_L) ,amax))))
-              (list `(* 0.5 (+ (- Ex_R Ex_L) (/ (- ,flux_Ex_R ,flux_Ex_L) ,amax)))
-                    `(* 0.5 (+ (- Ey_R Ey_L) (/ (- ,flux_Ey_R ,flux_Ey_L) ,amax)))
-                    `(* 0.5 (+ (- Ez_R Ez_L) (/ (- ,flux_Ez_R ,flux_Ez_L) ,amax)))
-                    `(* 0.5 (+ (- Bx_R Bx_L) (/ (- ,flux_Bx_R ,flux_Bx_L) ,amax)))
-                    `(* 0.5 (+ (- By_R By_L) (/ (- ,flux_By_R ,flux_By_L) ,amax)))
-                    `(* 0.5 (+ (- Bz_R Bz_L) (/ (- ,flux_Bz_R ,flux_Bz_L) ,amax)))
-                    `(* 0.5 (+ (- phi_R phi_L) (/ (- ,flux_phi_R ,flux_phi_L) ,amax)))
-                    `(* 0.5 (+ (- psi_R psi_L) (/ (- ,flux_psi_R ,flux_psi_L) ,amax))))
+              (list `(+ (* 0.5 (- Ex_R Ex_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ex_R Ex_L))) (- ,flux_Ex_R ,flux_Ex_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- Ey_R Ey_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ey_R Ey_L))) (- ,flux_Ey_R ,flux_Ey_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- Ez_R Ez_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ez_R Ez_L))) (- ,flux_Ez_R ,flux_Ez_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- Bx_R Bx_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Bx_R Bx_L))) (- ,flux_Bx_R ,flux_Bx_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- By_R By_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- By_R By_L))) (- ,flux_By_R ,flux_By_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- Bz_R Bz_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Bz_R Bz_L))) (- ,flux_Bz_R ,flux_Bz_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- phi_R phi_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- phi_R phi_L))) (- ,flux_phi_R ,flux_phi_L)) (- ,sr ,sl)))
+                    `(+ (* 0.5 (- psi_R psi_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- psi_R psi_L))) (- ,flux_psi_R ,flux_psi_L)) (- ,sr ,sl))))
+              (list `(- (* 0.5 (- Ex_R Ex_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ex_R Ex_L))) (- ,flux_Ex_R ,flux_Ex_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- Ey_R Ey_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ey_R Ey_L))) (- ,flux_Ey_R ,flux_Ey_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- Ez_R Ez_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Ez_R Ez_L))) (- ,flux_Ez_R ,flux_Ez_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- Bx_R Bx_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Bx_R Bx_L))) (- ,flux_Bx_R ,flux_Bx_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- By_R By_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- By_R By_L))) (- ,flux_By_R ,flux_By_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- Bz_R Bz_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- Bz_R Bz_L))) (- ,flux_Bz_R ,flux_Bz_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- phi_R phi_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- phi_R phi_L))) (- ,flux_phi_R ,flux_phi_L)) (- ,sr ,sl)))
+                    `(- (* 0.5 (- psi_R psi_L)) (/ (- (* 0.5 (* (+ ,sl ,sr) (- psi_R psi_L))) (- ,flux_psi_R ,flux_psi_L)) (- ,sr ,sl))))
               )
              )
            )
    'speeds (list
-            (let ([amax `(abs c)])
-              (list `(- ,amax) amax)))
+            (let ([sl `(- (abs c))]
+                  [sr `(abs c)])
+              (list sl sr)))
    )
   )
 
@@ -119,4 +123,65 @@
                                   `(+ psi (* 0.5 ,minmod_psi)))))
    )
   )
-            
+
+(define ssp-rk3-1d
+  (hash
+   'name "ssp-rk3"
+   'order 3
+   'stages (list
+            (list
+             (list `(+ Ex0 (* dt Ex0_rhs))
+                   `(+ Ey0 (* dt Ey0_rhs))
+                   `(+ Ez0 (* dt Ez0_rhs))
+                   `(+ Bx0 (* dt Bx0_rhs))
+                   `(+ By0 (* dt By0_rhs))
+                   `(+ Bz0 (* dt Bz0_rhs))
+                   `(+ phi0 (* dt phi0_rhs))
+                   `(+ psi0 (* dt psi0_rhs)))
+             (list `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs))))
+                   `(+ (* 0.75 Ey0) (* 0.25 (+ Ey1 (* dt Ey1_rhs))))
+                   `(+ (* 0.75 Ez0) (* 0.25 (+ Ez1 (* dt Ez1_rhs))))
+                   `(+ (* 0.75 Bx0) (* 0.25 (+ Bx1 (* dt Bx1_rhs))))
+                   `(+ (* 0.75 By0) (* 0.25 (+ By1 (* dt By1_rhs))))
+                   `(+ (* 0.75 Bz0) (* 0.25 (+ Bz1 (* dt Bz1_rhs))))
+                   `(+ (* 0.75 phi0) (* 0.25 (+ phi1 (* dt phi1_rhs))))
+                   `(+ (* 0.75 psi0) (* 0.25 (+ psi1 (* dt psi1_rhs)))))
+             (list `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ey0) (* (/ 2.0 3.0) (+ Ey2 (* dt Ey2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Ez0) (* (/ 2.0 3.0) (+ Ez2 (* dt Ez2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Bx0) (* (/ 2.0 3.0) (+ Bx2 (* dt Bx2_rhs))))
+                   `(+ (* (/ 1.0 3.0) By0) (* (/ 2.0 3.0) (+ By2 (* dt By2_rhs))))
+                   `(+ (* (/ 1.0 3.0) Bz0) (* (/ 2.0 3.0) (+ Bz2 (* dt Bz2_rhs))))
+                   `(+ (* (/ 1.0 3.0) phi0) (* (/ 2.0 3.0) (+ phi2 (* dt phi2_rhs))))
+                   `(+ (* (/ 1.0 3.0) psi0) (* (/ 2.0 3.0) (+ psi2 (* dt psi2_rhs)))))
+             )
+            )
+   'source-stages (list
+                   (list `(+ Ex0 (* dt Ex0_rhs))
+                         `(+ Ey0 (* dt Ey0_rhs))
+                         `(+ Ez0 (* dt Ez0_rhs))
+                         `(+ Bx0 (* dt Bx0_rhs))
+                         `(+ By0 (* dt By0_rhs))
+                         `(+ Bz0 (* dt Bz0_rhs))
+                         `(+ phi0 (* dt phi0_rhs))
+                         `(+ psi0 (* dt psi0_rhs)))
+                   (list `(+ (* 0.75 Ex0) (* 0.25 (+ Ex1 (* dt Ex1_rhs))))
+                         `(+ (* 0.75 Ey0) (* 0.25 (+ Ey1 (* dt Ey1_rhs))))
+                         `(+ (* 0.75 Ez0) (* 0.25 (+ Ez1 (* dt Ez1_rhs))))
+                         `(+ (* 0.75 Bx0) (* 0.25 (+ Bx1 (* dt Bx1_rhs))))
+                         `(+ (* 0.75 By0) (* 0.25 (+ By1 (* dt By1_rhs))))
+                         `(+ (* 0.75 Bz0) (* 0.25 (+ Bz1 (* dt Bz1_rhs))))
+                         `(+ (* 0.75 phi0) (* 0.25 (+ phi1 (* dt phi1_rhs))))
+                         `(+ (* 0.75 psi0) (* 0.25 (+ psi1 (* dt psi1_rhs)))))
+                   (list `(+ (* (/ 1.0 3.0) Ex0) (* (/ 2.0 3.0) (+ Ex2 (* dt Ex2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Ey0) (* (/ 2.0 3.0) (+ Ey2 (* dt Ey2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Ez0) (* (/ 2.0 3.0) (+ Ez2 (* dt Ez2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Bx0) (* (/ 2.0 3.0) (+ Bx2 (* dt Bx2_rhs))))
+                         `(+ (* (/ 1.0 3.0) By0) (* (/ 2.0 3.0) (+ By2 (* dt By2_rhs))))
+                         `(+ (* (/ 1.0 3.0) Bz0) (* (/ 2.0 3.0) (+ Bz2 (* dt Bz2_rhs))))
+                         `(+ (* (/ 1.0 3.0) phi0) (* (/ 2.0 3.0) (+ phi2 (* dt phi2_rhs))))
+                         `(+ (* (/ 1.0 3.0) psi0) (* (/ 2.0 3.0) (+ psi2 (* dt psi2_rhs)))))
+                   )
+   )
+  )
+                            

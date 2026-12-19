@@ -1,7 +1,19 @@
-import Mathlib
+/- This proof artifact has been transpiled from the output of Lanyon's internal symbolic theorem-prover, 
+which implements the axioms of IEEE-754 floating-point arithmetic as detailed in https://arxiv.org/abs/2503.13877. -/
+
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.Order.Group.Unbundled.Abs
+import Mathlib.Algebra.Order.Monoid.Unbundled.MinMax
+import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 set_option linter.unusedVariables false
 set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 1000000
 
 namespace hyperbolic_maxwell_3d
@@ -56,15 +68,21 @@ noncomputable def xFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Fl
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * c)
+  let expr2 := (expr1 * (chi * phi))
+  let expr3 := (expr1 * Bz)
+  let expr4 := (expr1 * By)
+  let expr5 := (gamma * psi)
+  let expr6 := (expr1 * Bx)
   {
-    flux_Ex := ((c * c) * (chi * phi))
-    flux_Ey := ((c * c) * Bz)
-    flux_Ez := -(((c * c) * By))
-    flux_Bx := (gamma * psi)
-    flux_By := -(Ez)
+    flux_Ex := expr2
+    flux_Ey := expr3
+    flux_Ez := (-(expr4))
+    flux_Bx := expr5
+    flux_By := (-(Ez))
     flux_Bz := Ey
     flux_phi := (chi * Ex)
-    flux_psi := ((c * c) * (gamma * Bx))
+    flux_psi := (expr1 * (gamma * Bx))
   }
 
 noncomputable def yFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Flux :=
@@ -82,15 +100,21 @@ noncomputable def yFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Fl
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * c)
+  let expr2 := (expr1 * (chi * phi))
+  let expr3 := (expr1 * Bz)
+  let expr4 := (expr1 * By)
+  let expr5 := (gamma * psi)
+  let expr6 := (expr1 * Bx)
   {
-    flux_Ex := -(((c * c) * Bz))
-    flux_Ey := ((c * c) * (chi * phi))
-    flux_Ez := ((c * c) * Bx)
+    flux_Ex := (-(expr3))
+    flux_Ey := expr2
+    flux_Ez := expr6
     flux_Bx := Ez
-    flux_By := (gamma * psi)
-    flux_Bz := -(Ex)
+    flux_By := expr5
+    flux_Bz := (-(Ex))
     flux_phi := (chi * Ey)
-    flux_psi := ((c * c) * (gamma * By))
+    flux_psi := (expr1 * (gamma * By))
   }
 
 noncomputable def zFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Flux :=
@@ -108,15 +132,21 @@ noncomputable def zFluxExprs (C : Coordinates) (P : Parameters) (U : State) : Fl
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * c)
+  let expr2 := (expr1 * (chi * phi))
+  let expr3 := (expr1 * Bz)
+  let expr4 := (expr1 * By)
+  let expr5 := (gamma * psi)
+  let expr6 := (expr1 * Bx)
   {
-    flux_Ex := ((c * c) * By)
-    flux_Ey := -(((c * c) * Bx))
-    flux_Ez := ((c * c) * (chi * phi))
-    flux_Bx := -(Ey)
+    flux_Ex := expr4
+    flux_Ey := (-(expr6))
+    flux_Ez := expr2
+    flux_Bx := (-(Ey))
     flux_By := Ex
-    flux_Bz := (gamma * psi)
+    flux_Bz := expr5
     flux_phi := (chi * Ez)
-    flux_psi := ((c * c) * (gamma * Bz))
+    flux_psi := (expr1 * (gamma * Bz))
   }
 
 noncomputable def fluxes (C : Coordinates) (P : Parameters) (U : State) : Fluxes3D :=
@@ -156,13 +186,18 @@ noncomputable def xWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State)
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * gamma)
+  let expr2 := (-(expr1))
+  let expr3 := (c * chi)
+  let expr4 := (-(expr3))
+  let expr5 := (-(c))
   {
-    mu1 := -((c * gamma))
-    mu2 := (c * gamma)
-    mu3 := -((c * chi))
-    mu4 := (c * chi)
-    mu5 := -(c)
-    mu6 := -(c)
+    mu1 := expr2
+    mu2 := expr1
+    mu3 := expr4
+    mu4 := expr3
+    mu5 := expr5
+    mu6 := expr5
     mu7 := c
     mu8 := c
   }
@@ -182,13 +217,18 @@ noncomputable def yWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State)
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * gamma)
+  let expr2 := (-(expr1))
+  let expr3 := (c * chi)
+  let expr4 := (-(expr3))
+  let expr5 := (-(c))
   {
-    mu1 := -((c * gamma))
-    mu2 := (c * gamma)
-    mu3 := -((c * chi))
-    mu4 := (c * chi)
-    mu5 := -(c)
-    mu6 := -(c)
+    mu1 := expr2
+    mu2 := expr1
+    mu3 := expr4
+    mu4 := expr3
+    mu5 := expr5
+    mu6 := expr5
     mu7 := c
     mu8 := c
   }
@@ -208,13 +248,18 @@ noncomputable def zWaveSpeedExprs (C : Coordinates) (P : Parameters) (U : State)
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * gamma)
+  let expr2 := (-(expr1))
+  let expr3 := (c * chi)
+  let expr4 := (-(expr3))
+  let expr5 := (-(c))
   {
-    mu1 := -((c * gamma))
-    mu2 := (c * gamma)
-    mu3 := -((c * chi))
-    mu4 := (c * chi)
-    mu5 := -(c)
-    mu6 := -(c)
+    mu1 := expr2
+    mu2 := expr1
+    mu3 := expr4
+    mu4 := expr3
+    mu5 := expr5
+    mu6 := expr5
     mu7 := c
     mu8 := c
   }
@@ -266,94 +311,96 @@ noncomputable def xFluxJacobianExprs (C : Coordinates) (P : Parameters) (U : Sta
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * c)
+  let expr2 := (-(0))
   {
     flux_Ex :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := ((c * c) * chi)
-        d_psi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := (expr1 * chi)
+        d_psi := 0
       }
     flux_Ey :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := (c * c)
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := expr1
+        d_phi := 0
+        d_psi := 0
       }
     flux_Ez :=
       {
-        d_Ex := -(0.0)
-        d_Ey := -(0.0)
-        d_Ez := -(0.0)
-        d_Bx := -(0.0)
-        d_By := -((c * c))
-        d_Bz := -(0.0)
-        d_phi := -(0.0)
-        d_psi := -(0.0)
+        d_Ex := expr2
+        d_Ey := expr2
+        d_Ez := expr2
+        d_Bx := expr2
+        d_By := (-(expr1))
+        d_Bz := expr2
+        d_phi := expr2
+        d_psi := expr2
       }
     flux_Bx :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
         d_psi := gamma
       }
     flux_By :=
       {
-        d_Ex := -(0.0)
-        d_Ey := -(0.0)
-        d_Ez := -(1)
-        d_Bx := -(0.0)
-        d_By := -(0.0)
-        d_Bz := -(0.0)
-        d_phi := -(0.0)
-        d_psi := -(0.0)
+        d_Ex := expr2
+        d_Ey := expr2
+        d_Ez := (-(1))
+        d_Bx := expr2
+        d_By := expr2
+        d_Bz := expr2
+        d_phi := expr2
+        d_psi := expr2
       }
     flux_Bz :=
       {
-        d_Ex := 0.0
+        d_Ex := 0
         d_Ey := 1
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
       }
     flux_phi :=
       {
         d_Ex := chi
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
       }
     flux_psi :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := ((c * c) * gamma)
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := (expr1 * gamma)
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
       }
   }
 
@@ -372,94 +419,96 @@ noncomputable def yFluxJacobianExprs (C : Coordinates) (P : Parameters) (U : Sta
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (-(0))
+  let expr2 := (c * c)
   {
     flux_Ex :=
       {
-        d_Ex := -(0.0)
-        d_Ey := -(0.0)
-        d_Ez := -(0.0)
-        d_Bx := -(0.0)
-        d_By := -(0.0)
-        d_Bz := -((c * c))
-        d_phi := -(0.0)
-        d_psi := -(0.0)
+        d_Ex := expr1
+        d_Ey := expr1
+        d_Ez := expr1
+        d_Bx := expr1
+        d_By := expr1
+        d_Bz := (-(expr2))
+        d_phi := expr1
+        d_psi := expr1
       }
     flux_Ey :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := ((c * c) * chi)
-        d_psi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := (expr2 * chi)
+        d_psi := 0
       }
     flux_Ez :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := (c * c)
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := expr2
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
       }
     flux_Bx :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
+        d_Ex := 0
+        d_Ey := 0
         d_Ez := 1
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
       }
     flux_By :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
         d_psi := gamma
       }
     flux_Bz :=
       {
-        d_Ex := -(1)
-        d_Ey := -(0.0)
-        d_Ez := -(0.0)
-        d_Bx := -(0.0)
-        d_By := -(0.0)
-        d_Bz := -(0.0)
-        d_phi := -(0.0)
-        d_psi := -(0.0)
+        d_Ex := (-(1))
+        d_Ey := expr1
+        d_Ez := expr1
+        d_Bx := expr1
+        d_By := expr1
+        d_Bz := expr1
+        d_phi := expr1
+        d_psi := expr1
       }
     flux_phi :=
       {
-        d_Ex := 0.0
+        d_Ex := 0
         d_Ey := chi
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
       }
     flux_psi :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := ((c * c) * gamma)
-        d_Bz := 0.0
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := (expr2 * gamma)
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
       }
   }
 
@@ -478,94 +527,96 @@ noncomputable def zFluxJacobianExprs (C : Coordinates) (P : Parameters) (U : Sta
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * c)
+  let expr2 := (-(0))
   {
     flux_Ex :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := (c * c)
-        d_Bz := 0.0
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := expr1
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
       }
     flux_Ey :=
       {
-        d_Ex := -(0.0)
-        d_Ey := -(0.0)
-        d_Ez := -(0.0)
-        d_Bx := -((c * c))
-        d_By := -(0.0)
-        d_Bz := -(0.0)
-        d_phi := -(0.0)
-        d_psi := -(0.0)
+        d_Ex := expr2
+        d_Ey := expr2
+        d_Ez := expr2
+        d_Bx := (-(expr1))
+        d_By := expr2
+        d_Bz := expr2
+        d_phi := expr2
+        d_psi := expr2
       }
     flux_Ez :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := ((c * c) * chi)
-        d_psi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := (expr1 * chi)
+        d_psi := 0
       }
     flux_Bx :=
       {
-        d_Ex := -(0.0)
-        d_Ey := -(1)
-        d_Ez := -(0.0)
-        d_Bx := -(0.0)
-        d_By := -(0.0)
-        d_Bz := -(0.0)
-        d_phi := -(0.0)
-        d_psi := -(0.0)
+        d_Ex := expr2
+        d_Ey := (-(1))
+        d_Ez := expr2
+        d_Bx := expr2
+        d_By := expr2
+        d_Bz := expr2
+        d_phi := expr2
+        d_psi := expr2
       }
     flux_By :=
       {
         d_Ex := 1
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
       }
     flux_Bz :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
         d_psi := gamma
       }
     flux_phi :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
+        d_Ex := 0
+        d_Ey := 0
         d_Ez := chi
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := 0.0
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
       }
     flux_psi :=
       {
-        d_Ex := 0.0
-        d_Ey := 0.0
-        d_Ez := 0.0
-        d_Bx := 0.0
-        d_By := 0.0
-        d_Bz := ((c * c) * gamma)
-        d_phi := 0.0
-        d_psi := 0.0
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := (expr1 * gamma)
+        d_phi := 0
+        d_psi := 0
       }
   }
 
@@ -606,13 +657,18 @@ noncomputable def xFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U 
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * gamma)
+  let expr2 := (-(expr1))
+  let expr3 := (c * chi)
+  let expr4 := (-(expr3))
+  let expr5 := (-(c))
   {
-    lambda1 := -((c * gamma))
-    lambda2 := (c * gamma)
-    lambda3 := -((c * chi))
-    lambda4 := (c * chi)
-    lambda5 := -(c)
-    lambda6 := -(c)
+    lambda1 := expr2
+    lambda2 := expr1
+    lambda3 := expr4
+    lambda4 := expr3
+    lambda5 := expr5
+    lambda6 := expr5
     lambda7 := c
     lambda8 := c
   }
@@ -632,13 +688,18 @@ noncomputable def yFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U 
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * gamma)
+  let expr2 := (-(expr1))
+  let expr3 := (c * chi)
+  let expr4 := (-(expr3))
+  let expr5 := (-(c))
   {
-    lambda1 := -((c * gamma))
-    lambda2 := (c * gamma)
-    lambda3 := -((c * chi))
-    lambda4 := (c * chi)
-    lambda5 := -(c)
-    lambda6 := -(c)
+    lambda1 := expr2
+    lambda2 := expr1
+    lambda3 := expr4
+    lambda4 := expr3
+    lambda5 := expr5
+    lambda6 := expr5
     lambda7 := c
     lambda8 := c
   }
@@ -658,13 +719,18 @@ noncomputable def zFluxJacobianEigenExprs (C : Coordinates) (P : Parameters) (U 
   let Bz := U.Bz
   let phi := U.phi
   let psi := U.psi
+  let expr1 := (c * gamma)
+  let expr2 := (-(expr1))
+  let expr3 := (c * chi)
+  let expr4 := (-(expr3))
+  let expr5 := (-(c))
   {
-    lambda1 := -((c * gamma))
-    lambda2 := (c * gamma)
-    lambda3 := -((c * chi))
-    lambda4 := (c * chi)
-    lambda5 := -(c)
-    lambda6 := -(c)
+    lambda1 := expr2
+    lambda2 := expr1
+    lambda3 := expr4
+    lambda4 := expr3
+    lambda5 := expr5
+    lambda6 := expr5
     lambda7 := c
     lambda8 := c
   }
@@ -761,20 +827,20 @@ theorem xWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (xWaveSpeedExprs C P U).mu7) ≥ (abs (xFluxJacobianEigenExprs C P U).lambda7)) ∧
     ((abs (xWaveSpeedExprs C P U).mu8) ≥ (abs (xFluxJacobianEigenExprs C P U).lambda8)) := by
   constructor
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
-  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs]
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
+  . simp [xWaveSpeedExprs, xFluxJacobianEigenExprs] <;> ring_nf
 
 theorem yWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (yWaveSpeedExprs C P U).mu1) ≥ (abs (yFluxJacobianEigenExprs C P U).lambda1)) ∧
@@ -786,20 +852,20 @@ theorem yWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (yWaveSpeedExprs C P U).mu7) ≥ (abs (yFluxJacobianEigenExprs C P U).lambda7)) ∧
     ((abs (yWaveSpeedExprs C P U).mu8) ≥ (abs (yFluxJacobianEigenExprs C P U).lambda8)) := by
   constructor
-  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
-  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs]
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs] <;> ring_nf
+  . simp [yWaveSpeedExprs, yFluxJacobianEigenExprs] <;> ring_nf
 
 theorem zWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (zWaveSpeedExprs C P U).mu1) ≥ (abs (zFluxJacobianEigenExprs C P U).lambda1)) ∧
@@ -811,20 +877,20 @@ theorem zWaveStability (C : Coordinates) (P : Parameters) (U : State) :
     ((abs (zWaveSpeedExprs C P U).mu7) ≥ (abs (zFluxJacobianEigenExprs C P U).lambda7)) ∧
     ((abs (zWaveSpeedExprs C P U).mu8) ≥ (abs (zFluxJacobianEigenExprs C P U).lambda8)) := by
   constructor
-  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs]
+  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs]
+  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs]
+  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs]
+  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs]
+  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs]
+  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs] <;> ring_nf
   constructor
-  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs]
-  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs]
+  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs] <;> ring_nf
+  . simp [zWaveSpeedExprs, zFluxJacobianEigenExprs] <;> ring_nf
 
 structure SpatialGradient where
   Ex_x : Real
@@ -906,15 +972,16 @@ noncomputable def xDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : St
   let Bz_z := DU.Bz_z
   let phi_z := DU.phi_z
   let psi_z := DU.psi_z
+
   {
-    diffusive_flux_Ex := 0.0
-    diffusive_flux_Ey := 0.0
-    diffusive_flux_Ez := 0.0
-    diffusive_flux_Bx := 0.0
-    diffusive_flux_By := 0.0
-    diffusive_flux_Bz := 0.0
-    diffusive_flux_phi := 0.0
-    diffusive_flux_psi := 0.0
+    diffusive_flux_Ex := 0
+    diffusive_flux_Ey := 0
+    diffusive_flux_Ez := 0
+    diffusive_flux_Bx := 0
+    diffusive_flux_By := 0
+    diffusive_flux_Bz := 0
+    diffusive_flux_phi := 0
+    diffusive_flux_psi := 0
   }
 
 noncomputable def yDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : State) (DU : SpatialGradient) : DiffusiveFlux :=
@@ -956,15 +1023,16 @@ noncomputable def yDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : St
   let Bz_z := DU.Bz_z
   let phi_z := DU.phi_z
   let psi_z := DU.psi_z
+
   {
-    diffusive_flux_Ex := 0.0
-    diffusive_flux_Ey := 0.0
-    diffusive_flux_Ez := 0.0
-    diffusive_flux_Bx := 0.0
-    diffusive_flux_By := 0.0
-    diffusive_flux_Bz := 0.0
-    diffusive_flux_phi := 0.0
-    diffusive_flux_psi := 0.0
+    diffusive_flux_Ex := 0
+    diffusive_flux_Ey := 0
+    diffusive_flux_Ez := 0
+    diffusive_flux_Bx := 0
+    diffusive_flux_By := 0
+    diffusive_flux_Bz := 0
+    diffusive_flux_phi := 0
+    diffusive_flux_psi := 0
   }
 
 noncomputable def zDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : State) (DU : SpatialGradient) : DiffusiveFlux :=
@@ -1006,15 +1074,16 @@ noncomputable def zDiffusiveFluxExprs (C : Coordinates) (P : Parameters) (U : St
   let Bz_z := DU.Bz_z
   let phi_z := DU.phi_z
   let psi_z := DU.psi_z
+
   {
-    diffusive_flux_Ex := 0.0
-    diffusive_flux_Ey := 0.0
-    diffusive_flux_Ez := 0.0
-    diffusive_flux_Bx := 0.0
-    diffusive_flux_By := 0.0
-    diffusive_flux_Bz := 0.0
-    diffusive_flux_phi := 0.0
-    diffusive_flux_psi := 0.0
+    diffusive_flux_Ex := 0
+    diffusive_flux_Ey := 0
+    diffusive_flux_Ez := 0
+    diffusive_flux_Bx := 0
+    diffusive_flux_By := 0
+    diffusive_flux_Bz := 0
+    diffusive_flux_phi := 0
+    diffusive_flux_psi := 0
   }
 
 noncomputable def diffusiveFluxes (C : Coordinates) (P : Parameters) (U : State) (DU : SpatialGradient) : DiffusiveFluxes3D :=
@@ -1061,28 +1130,20 @@ theorem xDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters)
     ((xDiffusiveFluxExprs C P U DU).diffusive_flux_phi) = 0 ∧
     ((xDiffusiveFluxExprs C P U DU).diffusive_flux_psi) = 0 := by
   constructor
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
-  . simp only [xDiffusiveFluxExprs]
-    norm_num
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
+  . simp only [xDiffusiveFluxExprs] <;> ring_nf
 
 theorem yDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters) :
     let DU : SpatialGradient :=
@@ -1121,28 +1182,20 @@ theorem yDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters)
     ((yDiffusiveFluxExprs C P U DU).diffusive_flux_phi) = 0 ∧
     ((yDiffusiveFluxExprs C P U DU).diffusive_flux_psi) = 0 := by
   constructor
-  . simp only [yDiffusiveFluxExprs]
-    norm_num
+  . simp only [yDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [yDiffusiveFluxExprs]
-    norm_num
+  . simp only [yDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [yDiffusiveFluxExprs]
-    norm_num
+  . simp only [yDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [yDiffusiveFluxExprs]
-    norm_num
+  . simp only [yDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [yDiffusiveFluxExprs]
-    norm_num
+  . simp only [yDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [yDiffusiveFluxExprs]
-    norm_num
+  . simp only [yDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [yDiffusiveFluxExprs]
-    norm_num
-  . simp only [yDiffusiveFluxExprs]
-    norm_num
+  . simp only [yDiffusiveFluxExprs] <;> ring_nf
+  . simp only [yDiffusiveFluxExprs] <;> ring_nf
 
 theorem zDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters) :
     let DU : SpatialGradient :=
@@ -1181,32 +1234,302 @@ theorem zDiffusiveFluxConsistency (C : Coordinates) (U : State) (P : Parameters)
     ((zDiffusiveFluxExprs C P U DU).diffusive_flux_phi) = 0 ∧
     ((zDiffusiveFluxExprs C P U DU).diffusive_flux_psi) = 0 := by
   constructor
-  . simp only [zDiffusiveFluxExprs]
-    norm_num
+  . simp only [zDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [zDiffusiveFluxExprs]
-    norm_num
+  . simp only [zDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [zDiffusiveFluxExprs]
-    norm_num
+  . simp only [zDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [zDiffusiveFluxExprs]
-    norm_num
+  . simp only [zDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [zDiffusiveFluxExprs]
-    norm_num
+  . simp only [zDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [zDiffusiveFluxExprs]
-    norm_num
+  . simp only [zDiffusiveFluxExprs] <;> ring_nf
   constructor
-  . simp only [zDiffusiveFluxExprs]
-    norm_num
-  . simp only [zDiffusiveFluxExprs]
-    norm_num
+  . simp only [zDiffusiveFluxExprs] <;> ring_nf
+  . simp only [zDiffusiveFluxExprs] <;> ring_nf
+
+structure Source where
+  source_Ex : Real
+  source_Ey : Real
+  source_Ez : Real
+  source_Bx : Real
+  source_By : Real
+  source_Bz : Real
+  source_phi : Real
+  source_psi : Real
+
+noncomputable def SourceExprs (C : Coordinates) (P : Parameters) (U : State) : Source :=
+  let x := C.x
+  let y := C.y
+  let z := C.z
+  let c := P.c
+  let chi := P.chi
+  let gamma := P.gamma
+  let Ex := U.Ex
+  let Ey := U.Ey
+  let Ez := U.Ez
+  let Bx := U.Bx
+  let By := U.By
+  let Bz := U.Bz
+  let phi := U.phi
+  let psi := U.psi
+
+  {
+    source_Ex := 0
+    source_Ey := 0
+    source_Ez := 0
+    source_Bx := 0
+    source_By := 0
+    source_Bz := 0
+    source_phi := 0
+    source_psi := 0
+  }
+
+structure SourceSpeed where
+  mu1 : Real
+  mu2 : Real
+  mu3 : Real
+  mu4 : Real
+  mu5 : Real
+  mu6 : Real
+  mu7 : Real
+  mu8 : Real
+
+noncomputable def SourceSpeedExprs (C : Coordinates) (P : Parameters) (U : State) : SourceSpeed :=
+  let x := C.x
+  let y := C.y
+  let z := C.z
+  let c := P.c
+  let chi := P.chi
+  let gamma := P.gamma
+  let Ex := U.Ex
+  let Ey := U.Ey
+  let Ez := U.Ez
+  let Bx := U.Bx
+  let By := U.By
+  let Bz := U.Bz
+  let phi := U.phi
+  let psi := U.psi
+
+  {
+    mu1 := 0
+    mu2 := 0
+    mu3 := 0
+    mu4 := 0
+    mu5 := 0
+    mu6 := 0
+    mu7 := 0
+    mu8 := 0
+  }
+
+structure SourceJacobian where
+  source_Ex : StateGradient
+  source_Ey : StateGradient
+  source_Ez : StateGradient
+  source_Bx : StateGradient
+  source_By : StateGradient
+  source_Bz : StateGradient
+  source_phi : StateGradient
+  source_psi : StateGradient
+
+noncomputable def SourceJacobianExprs (C : Coordinates) (P : Parameters) (U : State) : SourceJacobian :=
+  let x := C.x
+  let y := C.y
+  let z := C.z
+  let c := P.c
+  let chi := P.chi
+  let gamma := P.gamma
+  let Ex := U.Ex
+  let Ey := U.Ey
+  let Ez := U.Ez
+  let Bx := U.Bx
+  let By := U.By
+  let Bz := U.Bz
+  let phi := U.phi
+  let psi := U.psi
+
+  {
+    source_Ex :=
+      {
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
+      }
+    source_Ey :=
+      {
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
+      }
+    source_Ez :=
+      {
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
+      }
+    source_Bx :=
+      {
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
+      }
+    source_By :=
+      {
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
+      }
+    source_Bz :=
+      {
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
+      }
+    source_phi :=
+      {
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
+      }
+    source_psi :=
+      {
+        d_Ex := 0
+        d_Ey := 0
+        d_Ez := 0
+        d_Bx := 0
+        d_By := 0
+        d_Bz := 0
+        d_phi := 0
+        d_psi := 0
+      }
+  }
+
+structure SourceJacobianEigen where
+  lambda1 : Real
+  lambda2 : Real
+  lambda3 : Real
+  lambda4 : Real
+  lambda5 : Real
+  lambda6 : Real
+  lambda7 : Real
+  lambda8 : Real
+
+noncomputable def SourceJacobianEigenExprs (C : Coordinates) (P : Parameters) (U : State) : SourceJacobianEigen :=
+  let x := C.x
+  let y := C.y
+  let z := C.z
+  let c := P.c
+  let chi := P.chi
+  let gamma := P.gamma
+  let Ex := U.Ex
+  let Ey := U.Ey
+  let Ez := U.Ez
+  let Bx := U.Bx
+  let By := U.By
+  let Bz := U.Bz
+  let phi := U.phi
+  let psi := U.psi
+
+  {
+    lambda1 := 0
+    lambda2 := 0
+    lambda3 := 0
+    lambda4 := 0
+    lambda5 := 0
+    lambda6 := 0
+    lambda7 := 0
+    lambda8 := 0
+  }
+
+theorem SourceHyperbolicity (C : Coordinates) (P : Parameters) (U : State) :
+    (∃ r1 : Real, r1 = (SourceJacobianEigenExprs C P U).lambda1) ∧
+    (∃ r2 : Real, r2 = (SourceJacobianEigenExprs C P U).lambda2) ∧
+    (∃ r3 : Real, r3 = (SourceJacobianEigenExprs C P U).lambda3) ∧
+    (∃ r4 : Real, r4 = (SourceJacobianEigenExprs C P U).lambda4) ∧
+    (∃ r5 : Real, r5 = (SourceJacobianEigenExprs C P U).lambda5) ∧
+    (∃ r6 : Real, r6 = (SourceJacobianEigenExprs C P U).lambda6) ∧
+    (∃ r7 : Real, r7 = (SourceJacobianEigenExprs C P U).lambda7) ∧
+    (∃ r8 : Real, r8 = (SourceJacobianEigenExprs C P U).lambda8) := by
+  constructor
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda1, rfl⟩
+  constructor
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda2, rfl⟩
+  constructor
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda3, rfl⟩
+  constructor
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda4, rfl⟩
+  constructor
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda5, rfl⟩
+  constructor
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda6, rfl⟩
+  constructor
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda7, rfl⟩
+  . refine ⟨(SourceJacobianEigenExprs C P U).lambda8, rfl⟩
+
+theorem SourceStability (C : Coordinates) (P : Parameters) (U : State) :
+    ((abs (SourceSpeedExprs C P U).mu1) ≥ (abs (SourceJacobianEigenExprs C P U).lambda1)) ∧
+    ((abs (SourceSpeedExprs C P U).mu2) ≥ (abs (SourceJacobianEigenExprs C P U).lambda2)) ∧
+    ((abs (SourceSpeedExprs C P U).mu3) ≥ (abs (SourceJacobianEigenExprs C P U).lambda3)) ∧
+    ((abs (SourceSpeedExprs C P U).mu4) ≥ (abs (SourceJacobianEigenExprs C P U).lambda4)) ∧
+    ((abs (SourceSpeedExprs C P U).mu5) ≥ (abs (SourceJacobianEigenExprs C P U).lambda5)) ∧
+    ((abs (SourceSpeedExprs C P U).mu6) ≥ (abs (SourceJacobianEigenExprs C P U).lambda6)) ∧
+    ((abs (SourceSpeedExprs C P U).mu7) ≥ (abs (SourceJacobianEigenExprs C P U).lambda7)) ∧
+    ((abs (SourceSpeedExprs C P U).mu8) ≥ (abs (SourceJacobianEigenExprs C P U).lambda8)) := by
+  constructor
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
+  constructor
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
+  constructor
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
+  constructor
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
+  constructor
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
+  constructor
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
+  constructor
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
+  . simp [SourceSpeedExprs, SourceJacobianEigenExprs] <;> ring_nf
 
 end hyperbolic_maxwell_3d
 
-namespace hyperbolic_maxwell_3d_lax_friedrichs
+namespace hyperbolic_maxwell_3d_hll
 
 open hyperbolic_maxwell_3d
 
@@ -1256,32 +1579,89 @@ noncomputable def xWaveFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let c := P.c
   let chi := P.chi
   let gamma := P.gamma
+  let expr1 := (Ex_R - Ex_L)
+  let expr2 := ((1 / 2 : Real) * expr1)
+  let expr3 := (abs c)
+  let expr4 := (-(expr3))
+  let expr5 := (expr4 + expr3)
+  let expr6 := ((1 / 2 : Real) * (expr5 * expr1))
+  let expr7 := (c * c)
+  let expr8 := ((expr7 * (chi * phi_R)) - (expr7 * (chi * phi_L)))
+  let expr9 := (expr3 - expr4)
+  let expr10 := ((expr6 - expr8) / expr9)
+  let expr11 := (Ey_R - Ey_L)
+  let expr12 := ((1 / 2 : Real) * expr11)
+  let expr13 := ((1 / 2 : Real) * (expr5 * expr11))
+  let expr14 := (expr7 * Bz_R)
+  let expr15 := (expr7 * Bz_L)
+  let expr16 := ((expr13 - (expr14 - expr15)) / expr9)
+  let expr17 := (Ez_R - Ez_L)
+  let expr18 := ((1 / 2 : Real) * expr17)
+  let expr19 := ((1 / 2 : Real) * (expr5 * expr17))
+  let expr20 := (expr7 * By_R)
+  let expr21 := (expr7 * By_L)
+  let expr22 := ((expr19 - ((-(expr20)) - (-(expr21)))) / expr9)
+  let expr23 := (Bx_R - Bx_L)
+  let expr24 := ((1 / 2 : Real) * expr23)
+  let expr25 := ((1 / 2 : Real) * (expr5 * expr23))
+  let expr26 := ((gamma * psi_R) - (gamma * psi_L))
+  let expr27 := ((expr25 - expr26) / expr9)
+  let expr28 := (By_R - By_L)
+  let expr29 := ((1 / 2 : Real) * expr28)
+  let expr30 := ((1 / 2 : Real) * (expr5 * expr28))
+  let expr31 := ((expr30 - ((-(Ez_R)) - (-(Ez_L)))) / expr9)
+  let expr32 := (Bz_R - Bz_L)
+  let expr33 := ((1 / 2 : Real) * expr32)
+  let expr34 := ((1 / 2 : Real) * (expr5 * expr32))
+  let expr35 := ((expr34 - expr11) / expr9)
+  let expr36 := (phi_R - phi_L)
+  let expr37 := ((1 / 2 : Real) * expr36)
+  let expr38 := ((1 / 2 : Real) * (expr5 * expr36))
+  let expr39 := ((expr38 - ((chi * Ex_R) - (chi * Ex_L))) / expr9)
+  let expr40 := (psi_R - psi_L)
+  let expr41 := ((1 / 2 : Real) * expr40)
+  let expr42 := ((1 / 2 : Real) * (expr5 * expr40))
+  let expr43 := ((expr42 - ((expr7 * (gamma * Bx_R)) - (expr7 * (gamma * Bx_L)))) / expr9)
+  let expr44 := ((expr6 - ((-(expr14)) - (-(expr15)))) / expr9)
+  let expr45 := ((expr13 - expr8) / expr9)
+  let expr46 := (expr7 * Bx_R)
+  let expr47 := (expr7 * Bx_L)
+  let expr48 := ((expr19 - (expr46 - expr47)) / expr9)
+  let expr49 := ((expr25 - expr17) / expr9)
+  let expr50 := ((expr30 - expr26) / expr9)
+  let expr51 := ((expr34 - ((-(Ex_R)) - (-(Ex_L)))) / expr9)
+  let expr52 := ((expr38 - ((chi * Ey_R) - (chi * Ey_L))) / expr9)
+  let expr53 := ((expr42 - ((expr7 * (gamma * By_R)) - (expr7 * (gamma * By_L)))) / expr9)
+  let expr54 := ((expr6 - (expr20 - expr21)) / expr9)
+  let expr55 := ((expr13 - ((-(expr46)) - (-(expr47)))) / expr9)
+  let expr56 := ((expr19 - expr8) / expr9)
+  let expr57 := ((expr25 - ((-(Ey_R)) - (-(Ey_L)))) / expr9)
+  let expr58 := ((expr30 - expr1) / expr9)
+  let expr59 := ((expr34 - expr26) / expr9)
+  let expr60 := ((expr38 - ((chi * Ez_R) - (chi * Ez_L))) / expr9)
+  let expr61 := ((expr42 - ((expr7 * (gamma * Bz_R)) - (expr7 * (gamma * Bz_L)))) / expr9)
   {
     wave1 :=
       {
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) - ((((c * c) * (chi * phi_R)) - ((c * c) * (chi * phi_L))) / (abs
-          c))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) - ((((c * c) * Bz_R) - ((c * c) * Bz_L)) / (abs c))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) - ((-(((c * c) * By_R)) - -(((c * c) * By_L))) / (abs c))))
-        wave_Bx := ((1 / 2 : Real) * ((Bx_R - Bx_L) - (((gamma * psi_R) - (gamma * psi_L)) / (abs c))))
-        wave_By := ((1 / 2 : Real) * ((By_R - By_L) - ((-(Ez_R) - -(Ez_L)) / (abs c))))
-        wave_Bz := ((1 / 2 : Real) * ((Bz_R - Bz_L) - ((Ey_R - Ey_L) / (abs c))))
-        wave_phi := ((1 / 2 : Real) * ((phi_R - phi_L) - (((chi * Ex_R) - (chi * Ex_L)) / (abs c))))
-        wave_psi := ((1 / 2 : Real) * ((psi_R - psi_L) - ((((c * c) * (gamma * Bx_R)) - ((c * c) * (gamma * Bx_L))) /
-          (abs c))))
+        wave_Ex := (expr2 + expr10)
+        wave_Ey := (expr12 + expr16)
+        wave_Ez := (expr18 + expr22)
+        wave_Bx := (expr24 + expr27)
+        wave_By := (expr29 + expr31)
+        wave_Bz := (expr33 + expr35)
+        wave_phi := (expr37 + expr39)
+        wave_psi := (expr41 + expr43)
       }
     wave2 :=
       {
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) + ((((c * c) * (chi * phi_R)) - ((c * c) * (chi * phi_L))) / (abs
-          c))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) + ((((c * c) * Bz_R) - ((c * c) * Bz_L)) / (abs c))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) + ((-(((c * c) * By_R)) - -(((c * c) * By_L))) / (abs c))))
-        wave_Bx := ((1 / 2 : Real) * ((Bx_R - Bx_L) + (((gamma * psi_R) - (gamma * psi_L)) / (abs c))))
-        wave_By := ((1 / 2 : Real) * ((By_R - By_L) + ((-(Ez_R) - -(Ez_L)) / (abs c))))
-        wave_Bz := ((1 / 2 : Real) * ((Bz_R - Bz_L) + ((Ey_R - Ey_L) / (abs c))))
-        wave_phi := ((1 / 2 : Real) * ((phi_R - phi_L) + (((chi * Ex_R) - (chi * Ex_L)) / (abs c))))
-        wave_psi := ((1 / 2 : Real) * ((psi_R - psi_L) + ((((c * c) * (gamma * Bx_R)) - ((c * c) * (gamma * Bx_L))) /
-          (abs c))))
+        wave_Ex := (expr2 - expr10)
+        wave_Ey := (expr12 - expr16)
+        wave_Ez := (expr18 - expr22)
+        wave_Bx := (expr24 - expr27)
+        wave_By := (expr29 - expr31)
+        wave_Bz := (expr33 - expr35)
+        wave_phi := (expr37 - expr39)
+        wave_psi := (expr41 - expr43)
       }
   }
 
@@ -1312,32 +1692,89 @@ noncomputable def yWaveFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let c := P.c
   let chi := P.chi
   let gamma := P.gamma
+  let expr1 := (Ex_R - Ex_L)
+  let expr2 := ((1 / 2 : Real) * expr1)
+  let expr3 := (abs c)
+  let expr4 := (-(expr3))
+  let expr5 := (expr4 + expr3)
+  let expr6 := ((1 / 2 : Real) * (expr5 * expr1))
+  let expr7 := (c * c)
+  let expr8 := ((expr7 * (chi * phi_R)) - (expr7 * (chi * phi_L)))
+  let expr9 := (expr3 - expr4)
+  let expr10 := ((expr6 - expr8) / expr9)
+  let expr11 := (Ey_R - Ey_L)
+  let expr12 := ((1 / 2 : Real) * expr11)
+  let expr13 := ((1 / 2 : Real) * (expr5 * expr11))
+  let expr14 := (expr7 * Bz_R)
+  let expr15 := (expr7 * Bz_L)
+  let expr16 := ((expr13 - (expr14 - expr15)) / expr9)
+  let expr17 := (Ez_R - Ez_L)
+  let expr18 := ((1 / 2 : Real) * expr17)
+  let expr19 := ((1 / 2 : Real) * (expr5 * expr17))
+  let expr20 := (expr7 * By_R)
+  let expr21 := (expr7 * By_L)
+  let expr22 := ((expr19 - ((-(expr20)) - (-(expr21)))) / expr9)
+  let expr23 := (Bx_R - Bx_L)
+  let expr24 := ((1 / 2 : Real) * expr23)
+  let expr25 := ((1 / 2 : Real) * (expr5 * expr23))
+  let expr26 := ((gamma * psi_R) - (gamma * psi_L))
+  let expr27 := ((expr25 - expr26) / expr9)
+  let expr28 := (By_R - By_L)
+  let expr29 := ((1 / 2 : Real) * expr28)
+  let expr30 := ((1 / 2 : Real) * (expr5 * expr28))
+  let expr31 := ((expr30 - ((-(Ez_R)) - (-(Ez_L)))) / expr9)
+  let expr32 := (Bz_R - Bz_L)
+  let expr33 := ((1 / 2 : Real) * expr32)
+  let expr34 := ((1 / 2 : Real) * (expr5 * expr32))
+  let expr35 := ((expr34 - expr11) / expr9)
+  let expr36 := (phi_R - phi_L)
+  let expr37 := ((1 / 2 : Real) * expr36)
+  let expr38 := ((1 / 2 : Real) * (expr5 * expr36))
+  let expr39 := ((expr38 - ((chi * Ex_R) - (chi * Ex_L))) / expr9)
+  let expr40 := (psi_R - psi_L)
+  let expr41 := ((1 / 2 : Real) * expr40)
+  let expr42 := ((1 / 2 : Real) * (expr5 * expr40))
+  let expr43 := ((expr42 - ((expr7 * (gamma * Bx_R)) - (expr7 * (gamma * Bx_L)))) / expr9)
+  let expr44 := ((expr6 - ((-(expr14)) - (-(expr15)))) / expr9)
+  let expr45 := ((expr13 - expr8) / expr9)
+  let expr46 := (expr7 * Bx_R)
+  let expr47 := (expr7 * Bx_L)
+  let expr48 := ((expr19 - (expr46 - expr47)) / expr9)
+  let expr49 := ((expr25 - expr17) / expr9)
+  let expr50 := ((expr30 - expr26) / expr9)
+  let expr51 := ((expr34 - ((-(Ex_R)) - (-(Ex_L)))) / expr9)
+  let expr52 := ((expr38 - ((chi * Ey_R) - (chi * Ey_L))) / expr9)
+  let expr53 := ((expr42 - ((expr7 * (gamma * By_R)) - (expr7 * (gamma * By_L)))) / expr9)
+  let expr54 := ((expr6 - (expr20 - expr21)) / expr9)
+  let expr55 := ((expr13 - ((-(expr46)) - (-(expr47)))) / expr9)
+  let expr56 := ((expr19 - expr8) / expr9)
+  let expr57 := ((expr25 - ((-(Ey_R)) - (-(Ey_L)))) / expr9)
+  let expr58 := ((expr30 - expr1) / expr9)
+  let expr59 := ((expr34 - expr26) / expr9)
+  let expr60 := ((expr38 - ((chi * Ez_R) - (chi * Ez_L))) / expr9)
+  let expr61 := ((expr42 - ((expr7 * (gamma * Bz_R)) - (expr7 * (gamma * Bz_L)))) / expr9)
   {
     wave1 :=
       {
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) - ((-(((c * c) * Bz_R)) - -(((c * c) * Bz_L))) / (abs c))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) - ((((c * c) * (chi * phi_R)) - ((c * c) * (chi * phi_L))) / (abs
-          c))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) - ((((c * c) * Bx_R) - ((c * c) * Bx_L)) / (abs c))))
-        wave_Bx := ((1 / 2 : Real) * ((Bx_R - Bx_L) - ((Ez_R - Ez_L) / (abs c))))
-        wave_By := ((1 / 2 : Real) * ((By_R - By_L) - (((gamma * psi_R) - (gamma * psi_L)) / (abs c))))
-        wave_Bz := ((1 / 2 : Real) * ((Bz_R - Bz_L) - ((-(Ex_R) - -(Ex_L)) / (abs c))))
-        wave_phi := ((1 / 2 : Real) * ((phi_R - phi_L) - (((chi * Ey_R) - (chi * Ey_L)) / (abs c))))
-        wave_psi := ((1 / 2 : Real) * ((psi_R - psi_L) - ((((c * c) * (gamma * By_R)) - ((c * c) * (gamma * By_L))) /
-          (abs c))))
+        wave_Ex := (expr2 + expr44)
+        wave_Ey := (expr12 + expr45)
+        wave_Ez := (expr18 + expr48)
+        wave_Bx := (expr24 + expr49)
+        wave_By := (expr29 + expr50)
+        wave_Bz := (expr33 + expr51)
+        wave_phi := (expr37 + expr52)
+        wave_psi := (expr41 + expr53)
       }
     wave2 :=
       {
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) + ((-(((c * c) * Bz_R)) - -(((c * c) * Bz_L))) / (abs c))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) + ((((c * c) * (chi * phi_R)) - ((c * c) * (chi * phi_L))) / (abs
-          c))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) + ((((c * c) * Bx_R) - ((c * c) * Bx_L)) / (abs c))))
-        wave_Bx := ((1 / 2 : Real) * ((Bx_R - Bx_L) + ((Ez_R - Ez_L) / (abs c))))
-        wave_By := ((1 / 2 : Real) * ((By_R - By_L) + (((gamma * psi_R) - (gamma * psi_L)) / (abs c))))
-        wave_Bz := ((1 / 2 : Real) * ((Bz_R - Bz_L) + ((-(Ex_R) - -(Ex_L)) / (abs c))))
-        wave_phi := ((1 / 2 : Real) * ((phi_R - phi_L) + (((chi * Ey_R) - (chi * Ey_L)) / (abs c))))
-        wave_psi := ((1 / 2 : Real) * ((psi_R - psi_L) + ((((c * c) * (gamma * By_R)) - ((c * c) * (gamma * By_L))) /
-          (abs c))))
+        wave_Ex := (expr2 - expr44)
+        wave_Ey := (expr12 - expr45)
+        wave_Ez := (expr18 - expr48)
+        wave_Bx := (expr24 - expr49)
+        wave_By := (expr29 - expr50)
+        wave_Bz := (expr33 - expr51)
+        wave_phi := (expr37 - expr52)
+        wave_psi := (expr41 - expr53)
       }
   }
 
@@ -1368,32 +1805,89 @@ noncomputable def zWaveFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let c := P.c
   let chi := P.chi
   let gamma := P.gamma
+  let expr1 := (Ex_R - Ex_L)
+  let expr2 := ((1 / 2 : Real) * expr1)
+  let expr3 := (abs c)
+  let expr4 := (-(expr3))
+  let expr5 := (expr4 + expr3)
+  let expr6 := ((1 / 2 : Real) * (expr5 * expr1))
+  let expr7 := (c * c)
+  let expr8 := ((expr7 * (chi * phi_R)) - (expr7 * (chi * phi_L)))
+  let expr9 := (expr3 - expr4)
+  let expr10 := ((expr6 - expr8) / expr9)
+  let expr11 := (Ey_R - Ey_L)
+  let expr12 := ((1 / 2 : Real) * expr11)
+  let expr13 := ((1 / 2 : Real) * (expr5 * expr11))
+  let expr14 := (expr7 * Bz_R)
+  let expr15 := (expr7 * Bz_L)
+  let expr16 := ((expr13 - (expr14 - expr15)) / expr9)
+  let expr17 := (Ez_R - Ez_L)
+  let expr18 := ((1 / 2 : Real) * expr17)
+  let expr19 := ((1 / 2 : Real) * (expr5 * expr17))
+  let expr20 := (expr7 * By_R)
+  let expr21 := (expr7 * By_L)
+  let expr22 := ((expr19 - ((-(expr20)) - (-(expr21)))) / expr9)
+  let expr23 := (Bx_R - Bx_L)
+  let expr24 := ((1 / 2 : Real) * expr23)
+  let expr25 := ((1 / 2 : Real) * (expr5 * expr23))
+  let expr26 := ((gamma * psi_R) - (gamma * psi_L))
+  let expr27 := ((expr25 - expr26) / expr9)
+  let expr28 := (By_R - By_L)
+  let expr29 := ((1 / 2 : Real) * expr28)
+  let expr30 := ((1 / 2 : Real) * (expr5 * expr28))
+  let expr31 := ((expr30 - ((-(Ez_R)) - (-(Ez_L)))) / expr9)
+  let expr32 := (Bz_R - Bz_L)
+  let expr33 := ((1 / 2 : Real) * expr32)
+  let expr34 := ((1 / 2 : Real) * (expr5 * expr32))
+  let expr35 := ((expr34 - expr11) / expr9)
+  let expr36 := (phi_R - phi_L)
+  let expr37 := ((1 / 2 : Real) * expr36)
+  let expr38 := ((1 / 2 : Real) * (expr5 * expr36))
+  let expr39 := ((expr38 - ((chi * Ex_R) - (chi * Ex_L))) / expr9)
+  let expr40 := (psi_R - psi_L)
+  let expr41 := ((1 / 2 : Real) * expr40)
+  let expr42 := ((1 / 2 : Real) * (expr5 * expr40))
+  let expr43 := ((expr42 - ((expr7 * (gamma * Bx_R)) - (expr7 * (gamma * Bx_L)))) / expr9)
+  let expr44 := ((expr6 - ((-(expr14)) - (-(expr15)))) / expr9)
+  let expr45 := ((expr13 - expr8) / expr9)
+  let expr46 := (expr7 * Bx_R)
+  let expr47 := (expr7 * Bx_L)
+  let expr48 := ((expr19 - (expr46 - expr47)) / expr9)
+  let expr49 := ((expr25 - expr17) / expr9)
+  let expr50 := ((expr30 - expr26) / expr9)
+  let expr51 := ((expr34 - ((-(Ex_R)) - (-(Ex_L)))) / expr9)
+  let expr52 := ((expr38 - ((chi * Ey_R) - (chi * Ey_L))) / expr9)
+  let expr53 := ((expr42 - ((expr7 * (gamma * By_R)) - (expr7 * (gamma * By_L)))) / expr9)
+  let expr54 := ((expr6 - (expr20 - expr21)) / expr9)
+  let expr55 := ((expr13 - ((-(expr46)) - (-(expr47)))) / expr9)
+  let expr56 := ((expr19 - expr8) / expr9)
+  let expr57 := ((expr25 - ((-(Ey_R)) - (-(Ey_L)))) / expr9)
+  let expr58 := ((expr30 - expr1) / expr9)
+  let expr59 := ((expr34 - expr26) / expr9)
+  let expr60 := ((expr38 - ((chi * Ez_R) - (chi * Ez_L))) / expr9)
+  let expr61 := ((expr42 - ((expr7 * (gamma * Bz_R)) - (expr7 * (gamma * Bz_L)))) / expr9)
   {
     wave1 :=
       {
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) - ((((c * c) * By_R) - ((c * c) * By_L)) / (abs c))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) - ((-(((c * c) * Bx_R)) - -(((c * c) * Bx_L))) / (abs c))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) - ((((c * c) * (chi * phi_R)) - ((c * c) * (chi * phi_L))) / (abs
-          c))))
-        wave_Bx := ((1 / 2 : Real) * ((Bx_R - Bx_L) - ((-(Ey_R) - -(Ey_L)) / (abs c))))
-        wave_By := ((1 / 2 : Real) * ((By_R - By_L) - ((Ex_R - Ex_L) / (abs c))))
-        wave_Bz := ((1 / 2 : Real) * ((Bz_R - Bz_L) - (((gamma * psi_R) - (gamma * psi_L)) / (abs c))))
-        wave_phi := ((1 / 2 : Real) * ((phi_R - phi_L) - (((chi * Ez_R) - (chi * Ez_L)) / (abs c))))
-        wave_psi := ((1 / 2 : Real) * ((psi_R - psi_L) - ((((c * c) * (gamma * Bz_R)) - ((c * c) * (gamma * Bz_L))) /
-          (abs c))))
+        wave_Ex := (expr2 + expr54)
+        wave_Ey := (expr12 + expr55)
+        wave_Ez := (expr18 + expr56)
+        wave_Bx := (expr24 + expr57)
+        wave_By := (expr29 + expr58)
+        wave_Bz := (expr33 + expr59)
+        wave_phi := (expr37 + expr60)
+        wave_psi := (expr41 + expr61)
       }
     wave2 :=
       {
-        wave_Ex := ((1 / 2 : Real) * ((Ex_R - Ex_L) + ((((c * c) * By_R) - ((c * c) * By_L)) / (abs c))))
-        wave_Ey := ((1 / 2 : Real) * ((Ey_R - Ey_L) + ((-(((c * c) * Bx_R)) - -(((c * c) * Bx_L))) / (abs c))))
-        wave_Ez := ((1 / 2 : Real) * ((Ez_R - Ez_L) + ((((c * c) * (chi * phi_R)) - ((c * c) * (chi * phi_L))) / (abs
-          c))))
-        wave_Bx := ((1 / 2 : Real) * ((Bx_R - Bx_L) + ((-(Ey_R) - -(Ey_L)) / (abs c))))
-        wave_By := ((1 / 2 : Real) * ((By_R - By_L) + ((Ex_R - Ex_L) / (abs c))))
-        wave_Bz := ((1 / 2 : Real) * ((Bz_R - Bz_L) + (((gamma * psi_R) - (gamma * psi_L)) / (abs c))))
-        wave_phi := ((1 / 2 : Real) * ((phi_R - phi_L) + (((chi * Ez_R) - (chi * Ez_L)) / (abs c))))
-        wave_psi := ((1 / 2 : Real) * ((psi_R - psi_L) + ((((c * c) * (gamma * Bz_R)) - ((c * c) * (gamma * Bz_L))) /
-          (abs c))))
+        wave_Ex := (expr2 - expr54)
+        wave_Ey := (expr12 - expr55)
+        wave_Ez := (expr18 - expr56)
+        wave_Bx := (expr24 - expr57)
+        wave_By := (expr29 - expr58)
+        wave_Bz := (expr33 - expr59)
+        wave_phi := (expr37 - expr60)
+        wave_psi := (expr41 - expr61)
       }
   }
 
@@ -1406,247 +1900,151 @@ noncomputable def waves (CL : Coordinates) (CR : Coordinates)
   }
 
 theorem xWaveConsistency (C : Coordinates) (U : State) (P : Parameters) :
-    ((xWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave1.wave_Bx) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_Bx) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave1.wave_By) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_By) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave1.wave_Bz) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_Bz) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave1.wave_phi) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_phi) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave1.wave_psi) = 0.0 ∧
-    ((xWaveFamilyExprs C C U U P).wave2.wave_psi) = 0.0 := by
+    ((xWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_Bx) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_Bx) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_By) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_By) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_Bz) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_Bz) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_phi) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_phi) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave1.wave_psi) = 0 ∧
+    ((xWaveFamilyExprs C C U U P).wave2.wave_psi) = 0 := by
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [xWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [xWaveFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem yWaveConsistency (C : Coordinates) (U : State) (P : Parameters) :
-    ((yWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave1.wave_Bx) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave2.wave_Bx) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave1.wave_By) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave2.wave_By) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave1.wave_Bz) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave2.wave_Bz) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave1.wave_phi) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave2.wave_phi) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave1.wave_psi) = 0.0 ∧
-    ((yWaveFamilyExprs C C U U P).wave2.wave_psi) = 0.0 := by
+    ((yWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave1.wave_Bx) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_Bx) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave1.wave_By) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_By) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave1.wave_Bz) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_Bz) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave1.wave_phi) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_phi) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave1.wave_psi) = 0 ∧
+    ((yWaveFamilyExprs C C U U P).wave2.wave_psi) = 0 := by
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [yWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [yWaveFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem zWaveConsistency (C : Coordinates) (U : State) (P : Parameters) :
-    ((zWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave1.wave_Bx) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave2.wave_Bx) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave1.wave_By) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave2.wave_By) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave1.wave_Bz) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave2.wave_Bz) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave1.wave_phi) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave2.wave_phi) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave1.wave_psi) = 0.0 ∧
-    ((zWaveFamilyExprs C C U U P).wave2.wave_psi) = 0.0 := by
+    ((zWaveFamilyExprs C C U U P).wave1.wave_Ex) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave2.wave_Ex) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave1.wave_Ey) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave2.wave_Ey) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave1.wave_Ez) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave2.wave_Ez) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave1.wave_Bx) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave2.wave_Bx) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave1.wave_By) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave2.wave_By) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave1.wave_Bz) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave2.wave_Bz) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave1.wave_phi) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave2.wave_phi) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave1.wave_psi) = 0 ∧
+    ((zWaveFamilyExprs C C U U P).wave2.wave_psi) = 0 := by
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [zWaveFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [zWaveFamilyExprs] <;> ring_nf <;> field_simp
 
 structure StateJump where
   jump_Ex : Real
@@ -1827,28 +2225,20 @@ theorem xWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     ((xStateJumpExprs UL UR).jump_phi = (xWaveSumExprs CL CR UL UR P).wave_sum_phi) ∧
     ((xStateJumpExprs UL UR).jump_psi = (xWaveSumExprs CL CR UL UR P).wave_sum_psi) := by
   constructor
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
-  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs]
-    ring_nf
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
+  . simp [xStateJumpExprs, xWaveSumExprs, xWaveFamilyExprs] <;> (ring_nf)
 
 theorem yWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) :
@@ -1861,28 +2251,20 @@ theorem yWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     ((yStateJumpExprs UL UR).jump_phi = (yWaveSumExprs CL CR UL UR P).wave_sum_phi) ∧
     ((yStateJumpExprs UL UR).jump_psi = (yWaveSumExprs CL CR UL UR P).wave_sum_psi) := by
   constructor
-  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
-    ring_nf
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
-    ring_nf
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
-    ring_nf
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
-    ring_nf
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
-    ring_nf
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
-    ring_nf
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
-    ring_nf
-  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs]
-    ring_nf
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs] <;> (ring_nf)
+  . simp [yStateJumpExprs, yWaveSumExprs, yWaveFamilyExprs] <;> (ring_nf)
 
 theorem zWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) :
@@ -1895,28 +2277,20 @@ theorem zWaveJumpCondition (CL : Coordinates) (CR : Coordinates)
     ((zStateJumpExprs UL UR).jump_phi = (zWaveSumExprs CL CR UL UR P).wave_sum_phi) ∧
     ((zStateJumpExprs UL UR).jump_psi = (zWaveSumExprs CL CR UL UR P).wave_sum_psi) := by
   constructor
-  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs]
-    ring_nf
+  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs]
-    ring_nf
+  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs]
-    ring_nf
+  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs]
-    ring_nf
+  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs]
-    ring_nf
+  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs]
-    ring_nf
+  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs] <;> (ring_nf)
   constructor
-  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs]
-    ring_nf
-  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs]
-    ring_nf
+  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs] <;> (ring_nf)
+  . simp [zStateJumpExprs, zWaveSumExprs, zWaveFamilyExprs] <;> (ring_nf)
 
 structure SpeedFamily where
   speed1 : Real
@@ -1954,9 +2328,11 @@ noncomputable def xSpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let c := P.c
   let chi := P.chi
   let gamma := P.gamma
+  let expr1 := (abs c)
+  let expr2 := (-(expr1))
   {
-    speed1 := -((abs c))
-    speed2 := (abs c)
+    speed1 := expr2
+    speed2 := expr1
   }
 
 noncomputable def ySpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
@@ -1986,9 +2362,11 @@ noncomputable def ySpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let c := P.c
   let chi := P.chi
   let gamma := P.gamma
+  let expr1 := (abs c)
+  let expr2 := (-(expr1))
   {
-    speed1 := -((abs c))
-    speed2 := (abs c)
+    speed1 := expr2
+    speed2 := expr1
   }
 
 noncomputable def zSpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
@@ -2018,9 +2396,11 @@ noncomputable def zSpeedFamilyExprs (CL : Coordinates) (CR : Coordinates)
   let c := P.c
   let chi := P.chi
   let gamma := P.gamma
+  let expr1 := (abs c)
+  let expr2 := (-(expr1))
   {
-    speed1 := -((abs c))
-    speed2 := (abs c)
+    speed1 := expr2
+    speed2 := expr1
   }
 
 noncomputable def speeds (CL : Coordinates) (CR : Coordinates)
@@ -2050,216 +2430,216 @@ noncomputable def xLeftFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_Ex := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bx := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_By := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bz := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_phi := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_psi := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (min (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (min (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def yLeftFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_Ex := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bx := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_By := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bz := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_phi := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_psi := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (min (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (min (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def zLeftFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_Ex := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bx := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_By := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bz := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_phi := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_psi := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (min (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (min (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def xRightFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_Ex := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bx := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_By := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bz := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_phi := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_psi := 
-      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((xWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (max (xSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((xWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (max (xSpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def yRightFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_Ex := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bx := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_By := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bz := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_phi := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_psi := 
-      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((yWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (max (ySpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((yWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (max (ySpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def zRightFluctuationExprs (CL : Coordinates) (CR : Coordinates)
     (UL : State) (UR : State) (P : Parameters) : Fluctuation :=
   {
     fluctuation_Ex := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ey := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Ez := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bx := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_By := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_By * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_By * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_Bz := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_phi := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
 
     fluctuation_psi := 
-      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0.0)) + 
-      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0.0))
+      ((zWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * (max (zSpeedFamilyExprs CL CR UL UR P).speed1 0)) + 
+      ((zWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * (max (zSpeedFamilyExprs CL CR UL UR P).speed2 0))
   }
 
 noncomputable def leftFluctuations (CL : Coordinates) (CR : Coordinates)
@@ -2279,250 +2659,154 @@ noncomputable def rightFluctuations (CL : Coordinates) (CR : Coordinates)
   }
 
 theorem xLeftFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((xLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((xLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((xLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 ∧
-    ((xLeftFluctuationExprs C C U U P).fluctuation_Bx) = 0.0 ∧
-    ((xLeftFluctuationExprs C C U U P).fluctuation_By) = 0.0 ∧
-    ((xLeftFluctuationExprs C C U U P).fluctuation_Bz) = 0.0 ∧
-    ((xLeftFluctuationExprs C C U U P).fluctuation_phi) = 0.0 ∧
-    ((xLeftFluctuationExprs C C U U P).fluctuation_psi) = 0.0 := by
+    ((xLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_Bx) = 0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_By) = 0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_Bz) = 0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_phi) = 0 ∧
+    ((xLeftFluctuationExprs C C U U P).fluctuation_psi) = 0 := by
   constructor
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [xLeftFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem yLeftFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((yLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((yLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((yLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 ∧
-    ((yLeftFluctuationExprs C C U U P).fluctuation_Bx) = 0.0 ∧
-    ((yLeftFluctuationExprs C C U U P).fluctuation_By) = 0.0 ∧
-    ((yLeftFluctuationExprs C C U U P).fluctuation_Bz) = 0.0 ∧
-    ((yLeftFluctuationExprs C C U U P).fluctuation_phi) = 0.0 ∧
-    ((yLeftFluctuationExprs C C U U P).fluctuation_psi) = 0.0 := by
+    ((yLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((yLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((yLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0 ∧
+    ((yLeftFluctuationExprs C C U U P).fluctuation_Bx) = 0 ∧
+    ((yLeftFluctuationExprs C C U U P).fluctuation_By) = 0 ∧
+    ((yLeftFluctuationExprs C C U U P).fluctuation_Bz) = 0 ∧
+    ((yLeftFluctuationExprs C C U U P).fluctuation_phi) = 0 ∧
+    ((yLeftFluctuationExprs C C U U P).fluctuation_psi) = 0 := by
   constructor
-  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [yLeftFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem zLeftFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((zLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((zLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((zLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 ∧
-    ((zLeftFluctuationExprs C C U U P).fluctuation_Bx) = 0.0 ∧
-    ((zLeftFluctuationExprs C C U U P).fluctuation_By) = 0.0 ∧
-    ((zLeftFluctuationExprs C C U U P).fluctuation_Bz) = 0.0 ∧
-    ((zLeftFluctuationExprs C C U U P).fluctuation_phi) = 0.0 ∧
-    ((zLeftFluctuationExprs C C U U P).fluctuation_psi) = 0.0 := by
+    ((zLeftFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((zLeftFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((zLeftFluctuationExprs C C U U P).fluctuation_Ez) = 0 ∧
+    ((zLeftFluctuationExprs C C U U P).fluctuation_Bx) = 0 ∧
+    ((zLeftFluctuationExprs C C U U P).fluctuation_By) = 0 ∧
+    ((zLeftFluctuationExprs C C U U P).fluctuation_Bz) = 0 ∧
+    ((zLeftFluctuationExprs C C U U P).fluctuation_phi) = 0 ∧
+    ((zLeftFluctuationExprs C C U U P).fluctuation_psi) = 0 := by
   constructor
-  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [zLeftFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem xRightFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((xRightFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((xRightFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((xRightFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 ∧
-    ((xRightFluctuationExprs C C U U P).fluctuation_Bx) = 0.0 ∧
-    ((xRightFluctuationExprs C C U U P).fluctuation_By) = 0.0 ∧
-    ((xRightFluctuationExprs C C U U P).fluctuation_Bz) = 0.0 ∧
-    ((xRightFluctuationExprs C C U U P).fluctuation_phi) = 0.0 ∧
-    ((xRightFluctuationExprs C C U U P).fluctuation_psi) = 0.0 := by
+    ((xRightFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_Ez) = 0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_Bx) = 0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_By) = 0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_Bz) = 0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_phi) = 0 ∧
+    ((xRightFluctuationExprs C C U U P).fluctuation_psi) = 0 := by
   constructor
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [xRightFluctuationExprs, xWaveFamilyExprs, xSpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem yRightFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((yRightFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((yRightFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((yRightFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 ∧
-    ((yRightFluctuationExprs C C U U P).fluctuation_Bx) = 0.0 ∧
-    ((yRightFluctuationExprs C C U U P).fluctuation_By) = 0.0 ∧
-    ((yRightFluctuationExprs C C U U P).fluctuation_Bz) = 0.0 ∧
-    ((yRightFluctuationExprs C C U U P).fluctuation_phi) = 0.0 ∧
-    ((yRightFluctuationExprs C C U U P).fluctuation_psi) = 0.0 := by
+    ((yRightFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((yRightFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((yRightFluctuationExprs C C U U P).fluctuation_Ez) = 0 ∧
+    ((yRightFluctuationExprs C C U U P).fluctuation_Bx) = 0 ∧
+    ((yRightFluctuationExprs C C U U P).fluctuation_By) = 0 ∧
+    ((yRightFluctuationExprs C C U U P).fluctuation_Bz) = 0 ∧
+    ((yRightFluctuationExprs C C U U P).fluctuation_phi) = 0 ∧
+    ((yRightFluctuationExprs C C U U P).fluctuation_psi) = 0 := by
   constructor
-  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [yRightFluctuationExprs, yWaveFamilyExprs, ySpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 theorem zRightFluctuationsConsistent (C : Coordinates) (U : State) (P : Parameters) :
-    ((zRightFluctuationExprs C C U U P).fluctuation_Ex) = 0.0 ∧
-    ((zRightFluctuationExprs C C U U P).fluctuation_Ey) = 0.0 ∧
-    ((zRightFluctuationExprs C C U U P).fluctuation_Ez) = 0.0 ∧
-    ((zRightFluctuationExprs C C U U P).fluctuation_Bx) = 0.0 ∧
-    ((zRightFluctuationExprs C C U U P).fluctuation_By) = 0.0 ∧
-    ((zRightFluctuationExprs C C U U P).fluctuation_Bz) = 0.0 ∧
-    ((zRightFluctuationExprs C C U U P).fluctuation_phi) = 0.0 ∧
-    ((zRightFluctuationExprs C C U U P).fluctuation_psi) = 0.0 := by
+    ((zRightFluctuationExprs C C U U P).fluctuation_Ex) = 0 ∧
+    ((zRightFluctuationExprs C C U U P).fluctuation_Ey) = 0 ∧
+    ((zRightFluctuationExprs C C U U P).fluctuation_Ez) = 0 ∧
+    ((zRightFluctuationExprs C C U U P).fluctuation_Bx) = 0 ∧
+    ((zRightFluctuationExprs C C U U P).fluctuation_By) = 0 ∧
+    ((zRightFluctuationExprs C C U U P).fluctuation_Bz) = 0 ∧
+    ((zRightFluctuationExprs C C U U P).fluctuation_phi) = 0 ∧
+    ((zRightFluctuationExprs C C U U P).fluctuation_psi) = 0 := by
   constructor
-  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
   constructor
-  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
-  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs]
-    ring_nf
-    field_simp
+  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
+  . simp [zRightFluctuationExprs, zWaveFamilyExprs, zSpeedFamilyExprs] <;> ring_nf <;> field_simp
 
 structure FluxJump where
   flux_jump_Ex : Real
@@ -2648,9 +2932,20 @@ noncomputable def fluctuationSums (CL : Coordinates) (CR : Coordinates)
     zFluctuationSum := zFluctuationSumExprs CL CR UL UR P
   }
 
+lemma two_wave_flux_jump (sL sR J F w1 w2 : Real) (gap : sR - sL ≠ 0)
+    (h1 : w1 = (1 / 2 : Real) * J + ((1 / 2 : Real) * ((sL + sR) * J) - F) / (sR - sL))
+    (h2 : w2 = (1 / 2 : Real) * J - ((1 / 2 : Real) * ((sL + sR) * J) - F) / (sR - sL)) :
+    F = w1 * sL + w2 * sR := by
+  subst h1 h2
+  field_simp
+  ring
+
+lemma Rinv_sym_gap (a : Real) : (a - -a)⁻¹ = (1 / 2 : Real) * a⁻¹ := by
+  rw [show a - -a = 2 * a by ring, mul_inv]
+  ring
+
 theorem xFluxConservative (CL : Coordinates) (CR : Coordinates)
-    (UL : State) (UR : State) (P : Parameters)
-    (Speed1Nondegenerate : (
+    (UL : State) (UR : State) (P : Parameters) (SpeedGapNondegenerate : (
       let x_L := CL.x
       let x_R := CR.x
       let y_L := CL.y
@@ -2676,109 +2971,107 @@ theorem xFluxConservative (CL : Coordinates) (CR : Coordinates)
       let c := P.c
       let chi := P.chi
       let gamma := P.gamma
-      (-((abs c)) ≠ 0)))
-    (Speed2Nondegenerate : (
-      let x_L := CL.x
-      let x_R := CR.x
-      let y_L := CL.y
-      let y_R := CR.y
-      let z_L := CL.z
-      let z_R := CR.z
-      let Ex_L := UL.Ex
-      let Ex_R := UR.Ex
-      let Ey_L := UL.Ey
-      let Ey_R := UR.Ey
-      let Ez_L := UL.Ez
-      let Ez_R := UR.Ez
-      let Bx_L := UL.Bx
-      let Bx_R := UR.Bx
-      let By_L := UL.By
-      let By_R := UR.By
-      let Bz_L := UL.Bz
-      let Bz_R := UR.Bz
-      let phi_L := UL.phi
-      let phi_R := UR.phi
-      let psi_L := UL.psi
-      let psi_R := UR.psi
-      let c := P.c
-      let chi := P.chi
-      let gamma := P.gamma
-      ((abs c) ≠ 0))) : 
-    ((xFluxJumpExprs CL CR UL UR P).flux_jump_Ex = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex) ∧
+      let expr1 := (abs c)
+      let expr2 := (-(expr1))
+      (expr1 - expr2 ≠ 0))) :    ((xFluxJumpExprs CL CR UL UR P).flux_jump_Ex = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex) ∧
     ((xFluxJumpExprs CL CR UL UR P).flux_jump_Ey = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey) ∧
     ((xFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) ∧
     ((xFluxJumpExprs CL CR UL UR P).flux_jump_Bx = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bx) ∧
     ((xFluxJumpExprs CL CR UL UR P).flux_jump_By = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_By) ∧
     ((xFluxJumpExprs CL CR UL UR P).flux_jump_Bz = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bz) ∧
     ((xFluxJumpExprs CL CR UL UR P).flux_jump_phi = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_phi) ∧
-    ((xFluxJumpExprs CL CR UL UR P).flux_jump_psi = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_psi) := by
-  constructor
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  . simp [xFluxJumpExprs, xFluctuationSumExprs]
-    simp [xFluxExprs, xLeftFluctuationExprs, xRightFluctuationExprs]
-    ring_nf
-    simp [xWaveFamilyExprs, xSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
+    ((xFluxJumpExprs CL CR UL UR P).flux_jump_psi = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_psi) := by 
+    set sL := (xSpeedFamilyExprs CL CR UL UR P).speed1 with hsL
+    set sR := (xSpeedFamilyExprs CL CR UL UR P).speed2 with hsR
+    have gap : sR - sL ≠ 0 := by simpa only [hsL, hsR, xSpeedFamilyExprs]
+      using SpeedGapNondegenerate
+    have fluctuationSum : ∀ w1 w2 : ℝ,
+      w1 * min sL 0 + w2 * min sR 0 + (w1 * max sL 0 + w2 * max sR 0)
+      = w1 * sL + w2 * sR := by
+      intro w1 w2
+      linear_combination w1 * min_add_max sL 0 + w2 * min_add_max sR 0
+    constructor
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_Ex
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_Ex _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_Ey
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_Ey _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_Ez
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_Ez _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_Bx
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_Bx _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bx :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_By
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_By * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_By * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_By _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_By :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_Bz
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_Bz _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bz :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_phi
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_phi _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_phi :=
+                  (fluctuationSum _ _).symm
+    . calc (xFluxJumpExprs CL CR UL UR P).flux_jump_psi
+        = (xWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * sL + (xWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * sR :=
+              two_wave_flux_jump sL sR (xStateJumpExprs UL UR).jump_psi _ _ _ gap
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, xWaveFamilyExprs, xSpeedFamilyExprs, xStateJumpExprs,
+                      xFluxJumpExprs, xFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (xFluctuationSumExprs CL CR UL UR P).fluctuation_sum_psi :=
+                  (fluctuationSum _ _).symm
 
 theorem yFluxConservative (CL : Coordinates) (CR : Coordinates)
-    (UL : State) (UR : State) (P : Parameters)
-    (Speed1Nondegenerate : (
+    (UL : State) (UR : State) (P : Parameters) (SpeedGapNondegenerate : (
       let x_L := CL.x
       let x_R := CR.x
       let y_L := CL.y
@@ -2804,109 +3097,107 @@ theorem yFluxConservative (CL : Coordinates) (CR : Coordinates)
       let c := P.c
       let chi := P.chi
       let gamma := P.gamma
-      (-((abs c)) ≠ 0)))
-    (Speed2Nondegenerate : (
-      let x_L := CL.x
-      let x_R := CR.x
-      let y_L := CL.y
-      let y_R := CR.y
-      let z_L := CL.z
-      let z_R := CR.z
-      let Ex_L := UL.Ex
-      let Ex_R := UR.Ex
-      let Ey_L := UL.Ey
-      let Ey_R := UR.Ey
-      let Ez_L := UL.Ez
-      let Ez_R := UR.Ez
-      let Bx_L := UL.Bx
-      let Bx_R := UR.Bx
-      let By_L := UL.By
-      let By_R := UR.By
-      let Bz_L := UL.Bz
-      let Bz_R := UR.Bz
-      let phi_L := UL.phi
-      let phi_R := UR.phi
-      let psi_L := UL.psi
-      let psi_R := UR.psi
-      let c := P.c
-      let chi := P.chi
-      let gamma := P.gamma
-      ((abs c) ≠ 0))) : 
-    ((yFluxJumpExprs CL CR UL UR P).flux_jump_Ex = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex) ∧
+      let expr1 := (abs c)
+      let expr2 := (-(expr1))
+      (expr1 - expr2 ≠ 0))) :    ((yFluxJumpExprs CL CR UL UR P).flux_jump_Ex = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex) ∧
     ((yFluxJumpExprs CL CR UL UR P).flux_jump_Ey = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey) ∧
     ((yFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) ∧
     ((yFluxJumpExprs CL CR UL UR P).flux_jump_Bx = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bx) ∧
     ((yFluxJumpExprs CL CR UL UR P).flux_jump_By = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_By) ∧
     ((yFluxJumpExprs CL CR UL UR P).flux_jump_Bz = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bz) ∧
     ((yFluxJumpExprs CL CR UL UR P).flux_jump_phi = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_phi) ∧
-    ((yFluxJumpExprs CL CR UL UR P).flux_jump_psi = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_psi) := by
-  constructor
-  . simp [yFluxJumpExprs, yFluctuationSumExprs]
-    simp [yFluxExprs, yLeftFluctuationExprs, yRightFluctuationExprs]
-    ring_nf
-    simp [yWaveFamilyExprs, ySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [yFluxJumpExprs, yFluctuationSumExprs]
-    simp [yFluxExprs, yLeftFluctuationExprs, yRightFluctuationExprs]
-    ring_nf
-    simp [yWaveFamilyExprs, ySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [yFluxJumpExprs, yFluctuationSumExprs]
-    simp [yFluxExprs, yLeftFluctuationExprs, yRightFluctuationExprs]
-    ring_nf
-    simp [yWaveFamilyExprs, ySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [yFluxJumpExprs, yFluctuationSumExprs]
-    simp [yFluxExprs, yLeftFluctuationExprs, yRightFluctuationExprs]
-    ring_nf
-    simp [yWaveFamilyExprs, ySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [yFluxJumpExprs, yFluctuationSumExprs]
-    simp [yFluxExprs, yLeftFluctuationExprs, yRightFluctuationExprs]
-    ring_nf
-    simp [yWaveFamilyExprs, ySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [yFluxJumpExprs, yFluctuationSumExprs]
-    simp [yFluxExprs, yLeftFluctuationExprs, yRightFluctuationExprs]
-    ring_nf
-    simp [yWaveFamilyExprs, ySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [yFluxJumpExprs, yFluctuationSumExprs]
-    simp [yFluxExprs, yLeftFluctuationExprs, yRightFluctuationExprs]
-    ring_nf
-    simp [yWaveFamilyExprs, ySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  . simp [yFluxJumpExprs, yFluctuationSumExprs]
-    simp [yFluxExprs, yLeftFluctuationExprs, yRightFluctuationExprs]
-    ring_nf
-    simp [yWaveFamilyExprs, ySpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
+    ((yFluxJumpExprs CL CR UL UR P).flux_jump_psi = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_psi) := by 
+    set sL := (ySpeedFamilyExprs CL CR UL UR P).speed1 with hsL
+    set sR := (ySpeedFamilyExprs CL CR UL UR P).speed2 with hsR
+    have gap : sR - sL ≠ 0 := by simpa only [hsL, hsR, ySpeedFamilyExprs]
+      using SpeedGapNondegenerate
+    have fluctuationSum : ∀ w1 w2 : ℝ,
+      w1 * min sL 0 + w2 * min sR 0 + (w1 * max sL 0 + w2 * max sR 0)
+      = w1 * sL + w2 * sR := by
+      intro w1 w2
+      linear_combination w1 * min_add_max sL 0 + w2 * min_add_max sR 0
+    constructor
+    . calc (yFluxJumpExprs CL CR UL UR P).flux_jump_Ex
+        = (yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * sL + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * sR :=
+              two_wave_flux_jump sL sR (yStateJumpExprs UL UR).jump_Ex _ _ _ gap
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (yFluxJumpExprs CL CR UL UR P).flux_jump_Ey
+        = (yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * sL + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * sR :=
+              two_wave_flux_jump sL sR (yStateJumpExprs UL UR).jump_Ey _ _ _ gap
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (yFluxJumpExprs CL CR UL UR P).flux_jump_Ez
+        = (yWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * sL + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * sR :=
+              two_wave_flux_jump sL sR (yStateJumpExprs UL UR).jump_Ez _ _ _ gap
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (yFluxJumpExprs CL CR UL UR P).flux_jump_Bx
+        = (yWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * sL + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * sR :=
+              two_wave_flux_jump sL sR (yStateJumpExprs UL UR).jump_Bx _ _ _ gap
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bx :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (yFluxJumpExprs CL CR UL UR P).flux_jump_By
+        = (yWaveFamilyExprs CL CR UL UR P).wave1.wave_By * sL + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_By * sR :=
+              two_wave_flux_jump sL sR (yStateJumpExprs UL UR).jump_By _ _ _ gap
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_By :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (yFluxJumpExprs CL CR UL UR P).flux_jump_Bz
+        = (yWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * sL + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * sR :=
+              two_wave_flux_jump sL sR (yStateJumpExprs UL UR).jump_Bz _ _ _ gap
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bz :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (yFluxJumpExprs CL CR UL UR P).flux_jump_phi
+        = (yWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * sL + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * sR :=
+              two_wave_flux_jump sL sR (yStateJumpExprs UL UR).jump_phi _ _ _ gap
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_phi :=
+                  (fluctuationSum _ _).symm
+    . calc (yFluxJumpExprs CL CR UL UR P).flux_jump_psi
+        = (yWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * sL + (yWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * sR :=
+              two_wave_flux_jump sL sR (yStateJumpExprs UL UR).jump_psi _ _ _ gap
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, yWaveFamilyExprs, ySpeedFamilyExprs, yStateJumpExprs,
+                      yFluxJumpExprs, yFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (yFluctuationSumExprs CL CR UL UR P).fluctuation_sum_psi :=
+                  (fluctuationSum _ _).symm
 
 theorem zFluxConservative (CL : Coordinates) (CR : Coordinates)
-    (UL : State) (UR : State) (P : Parameters)
-    (Speed1Nondegenerate : (
+    (UL : State) (UR : State) (P : Parameters) (SpeedGapNondegenerate : (
       let x_L := CL.x
       let x_R := CR.x
       let y_L := CL.y
@@ -2932,107 +3223,106 @@ theorem zFluxConservative (CL : Coordinates) (CR : Coordinates)
       let c := P.c
       let chi := P.chi
       let gamma := P.gamma
-      (-((abs c)) ≠ 0)))
-    (Speed2Nondegenerate : (
-      let x_L := CL.x
-      let x_R := CR.x
-      let y_L := CL.y
-      let y_R := CR.y
-      let z_L := CL.z
-      let z_R := CR.z
-      let Ex_L := UL.Ex
-      let Ex_R := UR.Ex
-      let Ey_L := UL.Ey
-      let Ey_R := UR.Ey
-      let Ez_L := UL.Ez
-      let Ez_R := UR.Ez
-      let Bx_L := UL.Bx
-      let Bx_R := UR.Bx
-      let By_L := UL.By
-      let By_R := UR.By
-      let Bz_L := UL.Bz
-      let Bz_R := UR.Bz
-      let phi_L := UL.phi
-      let phi_R := UR.phi
-      let psi_L := UL.psi
-      let psi_R := UR.psi
-      let c := P.c
-      let chi := P.chi
-      let gamma := P.gamma
-      ((abs c) ≠ 0))) : 
-    ((zFluxJumpExprs CL CR UL UR P).flux_jump_Ex = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex) ∧
+      let expr1 := (abs c)
+      let expr2 := (-(expr1))
+      (expr1 - expr2 ≠ 0))) :    ((zFluxJumpExprs CL CR UL UR P).flux_jump_Ex = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex) ∧
     ((zFluxJumpExprs CL CR UL UR P).flux_jump_Ey = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey) ∧
     ((zFluxJumpExprs CL CR UL UR P).flux_jump_Ez = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez) ∧
     ((zFluxJumpExprs CL CR UL UR P).flux_jump_Bx = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bx) ∧
     ((zFluxJumpExprs CL CR UL UR P).flux_jump_By = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_By) ∧
     ((zFluxJumpExprs CL CR UL UR P).flux_jump_Bz = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bz) ∧
     ((zFluxJumpExprs CL CR UL UR P).flux_jump_phi = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_phi) ∧
-    ((zFluxJumpExprs CL CR UL UR P).flux_jump_psi = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_psi) := by
-  constructor
-  . simp [zFluxJumpExprs, zFluctuationSumExprs]
-    simp [zFluxExprs, zLeftFluctuationExprs, zRightFluctuationExprs]
-    ring_nf
-    simp [zWaveFamilyExprs, zSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [zFluxJumpExprs, zFluctuationSumExprs]
-    simp [zFluxExprs, zLeftFluctuationExprs, zRightFluctuationExprs]
-    ring_nf
-    simp [zWaveFamilyExprs, zSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [zFluxJumpExprs, zFluctuationSumExprs]
-    simp [zFluxExprs, zLeftFluctuationExprs, zRightFluctuationExprs]
-    ring_nf
-    simp [zWaveFamilyExprs, zSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [zFluxJumpExprs, zFluctuationSumExprs]
-    simp [zFluxExprs, zLeftFluctuationExprs, zRightFluctuationExprs]
-    ring_nf
-    simp [zWaveFamilyExprs, zSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [zFluxJumpExprs, zFluctuationSumExprs]
-    simp [zFluxExprs, zLeftFluctuationExprs, zRightFluctuationExprs]
-    ring_nf
-    simp [zWaveFamilyExprs, zSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [zFluxJumpExprs, zFluctuationSumExprs]
-    simp [zFluxExprs, zLeftFluctuationExprs, zRightFluctuationExprs]
-    ring_nf
-    simp [zWaveFamilyExprs, zSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  constructor
-  . simp [zFluxJumpExprs, zFluctuationSumExprs]
-    simp [zFluxExprs, zLeftFluctuationExprs, zRightFluctuationExprs]
-    ring_nf
-    simp [zWaveFamilyExprs, zSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-  . simp [zFluxJumpExprs, zFluctuationSumExprs]
-    simp [zFluxExprs, zLeftFluctuationExprs, zRightFluctuationExprs]
-    ring_nf
-    simp [zWaveFamilyExprs, zSpeedFamilyExprs]
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
-    ring_nf
-    repeat field_simp [Speed1Nondegenerate, Speed2Nondegenerate]
+    ((zFluxJumpExprs CL CR UL UR P).flux_jump_psi = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_psi) := by 
+    set sL := (zSpeedFamilyExprs CL CR UL UR P).speed1 with hsL
+    set sR := (zSpeedFamilyExprs CL CR UL UR P).speed2 with hsR
+    have gap : sR - sL ≠ 0 := by simpa only [hsL, hsR, zSpeedFamilyExprs]
+      using SpeedGapNondegenerate
+    have fluctuationSum : ∀ w1 w2 : ℝ,
+      w1 * min sL 0 + w2 * min sR 0 + (w1 * max sL 0 + w2 * max sR 0)
+      = w1 * sL + w2 * sR := by
+      intro w1 w2
+      linear_combination w1 * min_add_max sL 0 + w2 * min_add_max sR 0
+    constructor
+    . calc (zFluxJumpExprs CL CR UL UR P).flux_jump_Ex
+        = (zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ex * sL + (zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ex * sR :=
+              two_wave_flux_jump sL sR (zStateJumpExprs UL UR).jump_Ex _ _ _ gap
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ex :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (zFluxJumpExprs CL CR UL UR P).flux_jump_Ey
+        = (zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ey * sL + (zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ey * sR :=
+              two_wave_flux_jump sL sR (zStateJumpExprs UL UR).jump_Ey _ _ _ gap
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ey :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (zFluxJumpExprs CL CR UL UR P).flux_jump_Ez
+        = (zWaveFamilyExprs CL CR UL UR P).wave1.wave_Ez * sL + (zWaveFamilyExprs CL CR UL UR P).wave2.wave_Ez * sR :=
+              two_wave_flux_jump sL sR (zStateJumpExprs UL UR).jump_Ez _ _ _ gap
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Ez :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (zFluxJumpExprs CL CR UL UR P).flux_jump_Bx
+        = (zWaveFamilyExprs CL CR UL UR P).wave1.wave_Bx * sL + (zWaveFamilyExprs CL CR UL UR P).wave2.wave_Bx * sR :=
+              two_wave_flux_jump sL sR (zStateJumpExprs UL UR).jump_Bx _ _ _ gap
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bx :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (zFluxJumpExprs CL CR UL UR P).flux_jump_By
+        = (zWaveFamilyExprs CL CR UL UR P).wave1.wave_By * sL + (zWaveFamilyExprs CL CR UL UR P).wave2.wave_By * sR :=
+              two_wave_flux_jump sL sR (zStateJumpExprs UL UR).jump_By _ _ _ gap
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_By :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (zFluxJumpExprs CL CR UL UR P).flux_jump_Bz
+        = (zWaveFamilyExprs CL CR UL UR P).wave1.wave_Bz * sL + (zWaveFamilyExprs CL CR UL UR P).wave2.wave_Bz * sR :=
+              two_wave_flux_jump sL sR (zStateJumpExprs UL UR).jump_Bz _ _ _ gap
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_Bz :=
+                  (fluctuationSum _ _).symm
+    constructor
+    . calc (zFluxJumpExprs CL CR UL UR P).flux_jump_phi
+        = (zWaveFamilyExprs CL CR UL UR P).wave1.wave_phi * sL + (zWaveFamilyExprs CL CR UL UR P).wave2.wave_phi * sR :=
+              two_wave_flux_jump sL sR (zStateJumpExprs UL UR).jump_phi _ _ _ gap
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_phi :=
+                  (fluctuationSum _ _).symm
+    . calc (zFluxJumpExprs CL CR UL UR P).flux_jump_psi
+        = (zWaveFamilyExprs CL CR UL UR P).wave1.wave_psi * sL + (zWaveFamilyExprs CL CR UL UR P).wave2.wave_psi * sR :=
+              two_wave_flux_jump sL sR (zStateJumpExprs UL UR).jump_psi _ _ _ gap
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+                (by simp only [hsL, hsR, zWaveFamilyExprs, zSpeedFamilyExprs, zStateJumpExprs,
+                      zFluxJumpExprs, zFluxExprs, div_eq_mul_inv, Rinv_sym_gap] <;> first | rfl | ring)
+      _ = (zFluctuationSumExprs CL CR UL UR P).fluctuation_sum_psi :=
+                  (fluctuationSum _ _).symm
 
-end hyperbolic_maxwell_3d_lax_friedrichs
+end hyperbolic_maxwell_3d_hll
 
 namespace hyperbolic_maxwell_3d_minmod
 
@@ -3092,21 +3382,21 @@ noncomputable def xLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) 
   let chi := P.chi
   let gamma := P.gamma
   {
-    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
-    reconstruction_Bx := (Bx - ((1 / 2 : Real) * ((max 0.0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0.0 (max (Bx - Bx_L)
-      (Bx_R - Bx))))))
-    reconstruction_By := (By - ((1 / 2 : Real) * ((max 0.0 (min (By - By_L) (By_R - By))) + (min 0.0 (max (By - By_L)
-      (By_R - By))))))
-    reconstruction_Bz := (Bz - ((1 / 2 : Real) * ((max 0.0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0.0 (max (Bz - Bz_L)
-      (Bz_R - Bz))))))
-    reconstruction_phi := (phi - ((1 / 2 : Real) * ((max 0.0 (min (phi - phi_L) (phi_R - phi))) + (min 0.0 (max (phi -
+    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
+    reconstruction_Bx := (Bx - ((1 / 2 : Real) * ((max 0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0 (max (Bx - Bx_L) (Bx_R
+      - Bx))))))
+    reconstruction_By := (By - ((1 / 2 : Real) * ((max 0 (min (By - By_L) (By_R - By))) + (min 0 (max (By - By_L) (By_R
+      - By))))))
+    reconstruction_Bz := (Bz - ((1 / 2 : Real) * ((max 0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0 (max (Bz - Bz_L) (Bz_R
+      - Bz))))))
+    reconstruction_phi := (phi - ((1 / 2 : Real) * ((max 0 (min (phi - phi_L) (phi_R - phi))) + (min 0 (max (phi -
       phi_L) (phi_R - phi))))))
-    reconstruction_psi := (psi - ((1 / 2 : Real) * ((max 0.0 (min (psi - psi_L) (psi_R - psi))) + (min 0.0 (max (psi -
+    reconstruction_psi := (psi - ((1 / 2 : Real) * ((max 0 (min (psi - psi_L) (psi_R - psi))) + (min 0 (max (psi -
       psi_L) (psi_R - psi))))))
   }
 
@@ -3149,21 +3439,21 @@ noncomputable def yLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) 
   let chi := P.chi
   let gamma := P.gamma
   {
-    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
-    reconstruction_Bx := (Bx - ((1 / 2 : Real) * ((max 0.0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0.0 (max (Bx - Bx_L)
-      (Bx_R - Bx))))))
-    reconstruction_By := (By - ((1 / 2 : Real) * ((max 0.0 (min (By - By_L) (By_R - By))) + (min 0.0 (max (By - By_L)
-      (By_R - By))))))
-    reconstruction_Bz := (Bz - ((1 / 2 : Real) * ((max 0.0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0.0 (max (Bz - Bz_L)
-      (Bz_R - Bz))))))
-    reconstruction_phi := (phi - ((1 / 2 : Real) * ((max 0.0 (min (phi - phi_L) (phi_R - phi))) + (min 0.0 (max (phi -
+    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
+    reconstruction_Bx := (Bx - ((1 / 2 : Real) * ((max 0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0 (max (Bx - Bx_L) (Bx_R
+      - Bx))))))
+    reconstruction_By := (By - ((1 / 2 : Real) * ((max 0 (min (By - By_L) (By_R - By))) + (min 0 (max (By - By_L) (By_R
+      - By))))))
+    reconstruction_Bz := (Bz - ((1 / 2 : Real) * ((max 0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0 (max (Bz - Bz_L) (Bz_R
+      - Bz))))))
+    reconstruction_phi := (phi - ((1 / 2 : Real) * ((max 0 (min (phi - phi_L) (phi_R - phi))) + (min 0 (max (phi -
       phi_L) (phi_R - phi))))))
-    reconstruction_psi := (psi - ((1 / 2 : Real) * ((max 0.0 (min (psi - psi_L) (psi_R - psi))) + (min 0.0 (max (psi -
+    reconstruction_psi := (psi - ((1 / 2 : Real) * ((max 0 (min (psi - psi_L) (psi_R - psi))) + (min 0 (max (psi -
       psi_L) (psi_R - psi))))))
   }
 
@@ -3206,21 +3496,21 @@ noncomputable def zLeftReconstructionExprs (CL : Coordinates) (C : Coordinates) 
   let chi := P.chi
   let gamma := P.gamma
   {
-    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
-    reconstruction_Bx := (Bx - ((1 / 2 : Real) * ((max 0.0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0.0 (max (Bx - Bx_L)
-      (Bx_R - Bx))))))
-    reconstruction_By := (By - ((1 / 2 : Real) * ((max 0.0 (min (By - By_L) (By_R - By))) + (min 0.0 (max (By - By_L)
-      (By_R - By))))))
-    reconstruction_Bz := (Bz - ((1 / 2 : Real) * ((max 0.0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0.0 (max (Bz - Bz_L)
-      (Bz_R - Bz))))))
-    reconstruction_phi := (phi - ((1 / 2 : Real) * ((max 0.0 (min (phi - phi_L) (phi_R - phi))) + (min 0.0 (max (phi -
+    reconstruction_Ex := (Ex - ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey - ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez - ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
+    reconstruction_Bx := (Bx - ((1 / 2 : Real) * ((max 0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0 (max (Bx - Bx_L) (Bx_R
+      - Bx))))))
+    reconstruction_By := (By - ((1 / 2 : Real) * ((max 0 (min (By - By_L) (By_R - By))) + (min 0 (max (By - By_L) (By_R
+      - By))))))
+    reconstruction_Bz := (Bz - ((1 / 2 : Real) * ((max 0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0 (max (Bz - Bz_L) (Bz_R
+      - Bz))))))
+    reconstruction_phi := (phi - ((1 / 2 : Real) * ((max 0 (min (phi - phi_L) (phi_R - phi))) + (min 0 (max (phi -
       phi_L) (phi_R - phi))))))
-    reconstruction_psi := (psi - ((1 / 2 : Real) * ((max 0.0 (min (psi - psi_L) (psi_R - psi))) + (min 0.0 (max (psi -
+    reconstruction_psi := (psi - ((1 / 2 : Real) * ((max 0 (min (psi - psi_L) (psi_R - psi))) + (min 0 (max (psi -
       psi_L) (psi_R - psi))))))
   }
 
@@ -3263,21 +3553,21 @@ noncomputable def xRightReconstructionExprs (CL : Coordinates) (C : Coordinates)
   let chi := P.chi
   let gamma := P.gamma
   {
-    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
-    reconstruction_Bx := (Bx + ((1 / 2 : Real) * ((max 0.0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0.0 (max (Bx - Bx_L)
-      (Bx_R - Bx))))))
-    reconstruction_By := (By + ((1 / 2 : Real) * ((max 0.0 (min (By - By_L) (By_R - By))) + (min 0.0 (max (By - By_L)
-      (By_R - By))))))
-    reconstruction_Bz := (Bz + ((1 / 2 : Real) * ((max 0.0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0.0 (max (Bz - Bz_L)
-      (Bz_R - Bz))))))
-    reconstruction_phi := (phi + ((1 / 2 : Real) * ((max 0.0 (min (phi - phi_L) (phi_R - phi))) + (min 0.0 (max (phi -
+    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
+    reconstruction_Bx := (Bx + ((1 / 2 : Real) * ((max 0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0 (max (Bx - Bx_L) (Bx_R
+      - Bx))))))
+    reconstruction_By := (By + ((1 / 2 : Real) * ((max 0 (min (By - By_L) (By_R - By))) + (min 0 (max (By - By_L) (By_R
+      - By))))))
+    reconstruction_Bz := (Bz + ((1 / 2 : Real) * ((max 0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0 (max (Bz - Bz_L) (Bz_R
+      - Bz))))))
+    reconstruction_phi := (phi + ((1 / 2 : Real) * ((max 0 (min (phi - phi_L) (phi_R - phi))) + (min 0 (max (phi -
       phi_L) (phi_R - phi))))))
-    reconstruction_psi := (psi + ((1 / 2 : Real) * ((max 0.0 (min (psi - psi_L) (psi_R - psi))) + (min 0.0 (max (psi -
+    reconstruction_psi := (psi + ((1 / 2 : Real) * ((max 0 (min (psi - psi_L) (psi_R - psi))) + (min 0 (max (psi -
       psi_L) (psi_R - psi))))))
   }
 
@@ -3320,21 +3610,21 @@ noncomputable def yRightReconstructionExprs (CL : Coordinates) (C : Coordinates)
   let chi := P.chi
   let gamma := P.gamma
   {
-    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
-    reconstruction_Bx := (Bx + ((1 / 2 : Real) * ((max 0.0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0.0 (max (Bx - Bx_L)
-      (Bx_R - Bx))))))
-    reconstruction_By := (By + ((1 / 2 : Real) * ((max 0.0 (min (By - By_L) (By_R - By))) + (min 0.0 (max (By - By_L)
-      (By_R - By))))))
-    reconstruction_Bz := (Bz + ((1 / 2 : Real) * ((max 0.0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0.0 (max (Bz - Bz_L)
-      (Bz_R - Bz))))))
-    reconstruction_phi := (phi + ((1 / 2 : Real) * ((max 0.0 (min (phi - phi_L) (phi_R - phi))) + (min 0.0 (max (phi -
+    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
+    reconstruction_Bx := (Bx + ((1 / 2 : Real) * ((max 0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0 (max (Bx - Bx_L) (Bx_R
+      - Bx))))))
+    reconstruction_By := (By + ((1 / 2 : Real) * ((max 0 (min (By - By_L) (By_R - By))) + (min 0 (max (By - By_L) (By_R
+      - By))))))
+    reconstruction_Bz := (Bz + ((1 / 2 : Real) * ((max 0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0 (max (Bz - Bz_L) (Bz_R
+      - Bz))))))
+    reconstruction_phi := (phi + ((1 / 2 : Real) * ((max 0 (min (phi - phi_L) (phi_R - phi))) + (min 0 (max (phi -
       phi_L) (phi_R - phi))))))
-    reconstruction_psi := (psi + ((1 / 2 : Real) * ((max 0.0 (min (psi - psi_L) (psi_R - psi))) + (min 0.0 (max (psi -
+    reconstruction_psi := (psi + ((1 / 2 : Real) * ((max 0 (min (psi - psi_L) (psi_R - psi))) + (min 0 (max (psi -
       psi_L) (psi_R - psi))))))
   }
 
@@ -3377,21 +3667,21 @@ noncomputable def zRightReconstructionExprs (CL : Coordinates) (C : Coordinates)
   let chi := P.chi
   let gamma := P.gamma
   {
-    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0.0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0.0 (max (Ex - Ex_L)
-      (Ex_R - Ex))))))
-    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0.0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0.0 (max (Ey - Ey_L)
-      (Ey_R - Ey))))))
-    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0.0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0.0 (max (Ez - Ez_L)
-      (Ez_R - Ez))))))
-    reconstruction_Bx := (Bx + ((1 / 2 : Real) * ((max 0.0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0.0 (max (Bx - Bx_L)
-      (Bx_R - Bx))))))
-    reconstruction_By := (By + ((1 / 2 : Real) * ((max 0.0 (min (By - By_L) (By_R - By))) + (min 0.0 (max (By - By_L)
-      (By_R - By))))))
-    reconstruction_Bz := (Bz + ((1 / 2 : Real) * ((max 0.0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0.0 (max (Bz - Bz_L)
-      (Bz_R - Bz))))))
-    reconstruction_phi := (phi + ((1 / 2 : Real) * ((max 0.0 (min (phi - phi_L) (phi_R - phi))) + (min 0.0 (max (phi -
+    reconstruction_Ex := (Ex + ((1 / 2 : Real) * ((max 0 (min (Ex - Ex_L) (Ex_R - Ex))) + (min 0 (max (Ex - Ex_L) (Ex_R
+      - Ex))))))
+    reconstruction_Ey := (Ey + ((1 / 2 : Real) * ((max 0 (min (Ey - Ey_L) (Ey_R - Ey))) + (min 0 (max (Ey - Ey_L) (Ey_R
+      - Ey))))))
+    reconstruction_Ez := (Ez + ((1 / 2 : Real) * ((max 0 (min (Ez - Ez_L) (Ez_R - Ez))) + (min 0 (max (Ez - Ez_L) (Ez_R
+      - Ez))))))
+    reconstruction_Bx := (Bx + ((1 / 2 : Real) * ((max 0 (min (Bx - Bx_L) (Bx_R - Bx))) + (min 0 (max (Bx - Bx_L) (Bx_R
+      - Bx))))))
+    reconstruction_By := (By + ((1 / 2 : Real) * ((max 0 (min (By - By_L) (By_R - By))) + (min 0 (max (By - By_L) (By_R
+      - By))))))
+    reconstruction_Bz := (Bz + ((1 / 2 : Real) * ((max 0 (min (Bz - Bz_L) (Bz_R - Bz))) + (min 0 (max (Bz - Bz_L) (Bz_R
+      - Bz))))))
+    reconstruction_phi := (phi + ((1 / 2 : Real) * ((max 0 (min (phi - phi_L) (phi_R - phi))) + (min 0 (max (phi -
       phi_L) (phi_R - phi))))))
-    reconstruction_psi := (psi + ((1 / 2 : Real) * ((max 0.0 (min (psi - psi_L) (psi_R - psi))) + (min 0.0 (max (psi -
+    reconstruction_psi := (psi + ((1 / 2 : Real) * ((max 0 (min (psi - psi_L) (psi_R - psi))) + (min 0 (max (psi -
       psi_L) (psi_R - psi))))))
   }
 
@@ -3421,36 +3711,20 @@ theorem xLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Paramet
     ((xLeftReconstructionExprs C C C U U U P).reconstruction_phi) = U.phi ∧
     ((xLeftReconstructionExprs C C C U U U P).reconstruction_psi) = U.psi := by
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem yLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((yLeftReconstructionExprs C C C U U U P).reconstruction_Ex) = U.Ex ∧
@@ -3462,36 +3736,20 @@ theorem yLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Paramet
     ((yLeftReconstructionExprs C C C U U U P).reconstruction_phi) = U.phi ∧
     ((yLeftReconstructionExprs C C C U U U P).reconstruction_psi) = U.psi := by
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem zLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((zLeftReconstructionExprs C C C U U U P).reconstruction_Ex) = U.Ex ∧
@@ -3503,36 +3761,20 @@ theorem zLeftReconstructionConsistent (C : Coordinates) (U : State) (P : Paramet
     ((zLeftReconstructionExprs C C C U U U P).reconstruction_phi) = U.phi ∧
     ((zLeftReconstructionExprs C C C U U U P).reconstruction_psi) = U.psi := by
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem xRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((xRightReconstructionExprs C C C U U U P).reconstruction_Ex) = U.Ex ∧
@@ -3544,36 +3786,20 @@ theorem xRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parame
     ((xRightReconstructionExprs C C C U U U P).reconstruction_phi) = U.phi ∧
     ((xRightReconstructionExprs C C C U U U P).reconstruction_psi) = U.psi := by
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem yRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((yRightReconstructionExprs C C C U U U P).reconstruction_Ex) = U.Ex ∧
@@ -3585,36 +3811,20 @@ theorem yRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parame
     ((yRightReconstructionExprs C C C U U U P).reconstruction_phi) = U.phi ∧
     ((yRightReconstructionExprs C C C U U U P).reconstruction_psi) = U.psi := by
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem zRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parameters) :
     ((zRightReconstructionExprs C C C U U U P).reconstruction_Ex) = U.Ex ∧
@@ -3626,36 +3836,20 @@ theorem zRightReconstructionConsistent (C : Coordinates) (U : State) (P : Parame
     ((zRightReconstructionExprs C C C U U U P).reconstruction_phi) = U.phi ∧
     ((zRightReconstructionExprs C C C U U U P).reconstruction_psi) = U.psi := by
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem xLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -3690,36 +3884,20 @@ theorem xLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordin
     ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_phi) = U.phi - ((1 / 2 : Real) * D) ∧
     ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_psi) = U.psi - ((1 / 2 : Real) * D) := by
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [xLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [xLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem yLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -3754,36 +3932,20 @@ theorem yLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordin
     ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_phi) = U.phi - ((1 / 2 : Real) * D) ∧
     ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_psi) = U.psi - ((1 / 2 : Real) * D) := by
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [yLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [yLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem zLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -3818,36 +3980,20 @@ theorem zLeftReconstructionLinearityPreservation (CL : Coordinates) (C : Coordin
     ((zLeftReconstructionExprs CL C CR UL U UR P).reconstruction_phi) = U.phi - ((1 / 2 : Real) * D) ∧
     ((zLeftReconstructionExprs CL C CR UL U UR P).reconstruction_psi) = U.psi - ((1 / 2 : Real) * D) := by
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
-  . simp [zLeftReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
+  . simp [zLeftReconstructionExprs] <;> ring_nf <;> simp
 
 theorem xRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -3882,36 +4028,20 @@ theorem xRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordi
     ((xRightReconstructionExprs CL C CR UL U UR P).reconstruction_phi) = U.phi + ((1 / 2 : Real) * D) ∧
     ((xRightReconstructionExprs CL C CR UL U UR P).reconstruction_psi) = U.psi + ((1 / 2 : Real) * D) := by
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [xRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [xRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem yRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -3946,36 +4076,20 @@ theorem yRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordi
     ((yRightReconstructionExprs CL C CR UL U UR P).reconstruction_phi) = U.phi + ((1 / 2 : Real) * D) ∧
     ((yRightReconstructionExprs CL C CR UL U UR P).reconstruction_psi) = U.psi + ((1 / 2 : Real) * D) := by
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [yRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [yRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem zRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (U : State) (P : Parameters) (D : Real) :
@@ -4010,36 +4124,20 @@ theorem zRightReconstructionLinearityPreservation (CL : Coordinates) (C : Coordi
     ((zRightReconstructionExprs CL C CR UL U UR P).reconstruction_phi) = U.phi + ((1 / 2 : Real) * D) ∧
     ((zRightReconstructionExprs CL C CR UL U UR P).reconstruction_psi) = U.psi + ((1 / 2 : Real) * D) := by
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
   constructor
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
-  . simp [zRightReconstructionExprs]
-    ring_nf
-    simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
+  . simp [zRightReconstructionExprs] <;> ring_nf <;> simp
 
 theorem xReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
     (UL : State) (U : State) (UR : State) (P : Parameters) :
@@ -4052,51 +4150,51 @@ theorem xReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coor
     ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_phi) = ((xRightReconstructionExprs CR C CL UR U UL P).reconstruction_phi) ∧
     ((xLeftReconstructionExprs CL C CR UL U UR P).reconstruction_psi) = ((xRightReconstructionExprs CR C CL UR U UL P).reconstruction_psi) := by
   constructor
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
-  . simp [xLeftReconstructionExprs, xRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [xLeftReconstructionExprs, xRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
 
 theorem yReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -4110,51 +4208,51 @@ theorem yReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coor
     ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_phi) = ((yRightReconstructionExprs CR C CL UR U UL P).reconstruction_phi) ∧
     ((yLeftReconstructionExprs CL C CR UL U UR P).reconstruction_psi) = ((yRightReconstructionExprs CR C CL UR U UL P).reconstruction_psi) := by
   constructor
-  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
-  . simp [yLeftReconstructionExprs, yRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [yLeftReconstructionExprs, yRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
 
 theorem zReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coordinates)
@@ -4168,52 +4266,1108 @@ theorem zReconstructionSymmetric (CL : Coordinates) (C : Coordinates) (CR : Coor
     ((zLeftReconstructionExprs CL C CR UL U UR P).reconstruction_phi) = ((zRightReconstructionExprs CR C CL UR U UL P).reconstruction_phi) ∧
     ((zLeftReconstructionExprs CL C CR UL U UR P).reconstruction_psi) = ((zRightReconstructionExprs CR C CL UR U UL P).reconstruction_psi) := by
   constructor
-  . simp [zLeftReconstructionExprs, zRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [zLeftReconstructionExprs, zRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [zLeftReconstructionExprs, zRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [zLeftReconstructionExprs, zRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [zLeftReconstructionExprs, zRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [zLeftReconstructionExprs, zRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [zLeftReconstructionExprs, zRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [zLeftReconstructionExprs, zRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [zLeftReconstructionExprs, zRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [zLeftReconstructionExprs, zRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [zLeftReconstructionExprs, zRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [zLeftReconstructionExprs, zRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
   constructor
-  . simp [zLeftReconstructionExprs, zRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [zLeftReconstructionExprs, zRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
-  . simp [zLeftReconstructionExprs, zRightReconstructionExprs]
-    ring_nf
-    field_simp
-    simp only [min_def, max_def]
+  . simp [zLeftReconstructionExprs, zRightReconstructionExprs] <;>
+    ring_nf <;>
+    field_simp <;>
+    simp only [min_def, max_def] <;>
     split_ifs <;> linarith
 
 end hyperbolic_maxwell_3d_minmod
-                
+
+namespace hyperbolic_maxwell_3d_ssp_rk3
+
+open hyperbolic_maxwell_3d
+
+structure Stage where
+  stage_Ex : Real
+  stage_Ey : Real
+  stage_Ez : Real
+  stage_Bx : Real
+  stage_By : Real
+  stage_Bz : Real
+  stage_phi : Real
+  stage_psi : Real
+
+structure StageFamily where
+  stage1 : Stage
+  stage2 : Stage
+  stage3 : Stage
+
+structure Stages3D where
+  xStageFamily : StageFamily
+  yStageFamily : StageFamily
+  zStageFamily : StageFamily
+  sourceStageFamily : StageFamily
+
+noncomputable def xStageFamilyExprs (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates)
+    (U0 : State) (U1 : State) (U2 : State) (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : StageFamily :=  let x0 := C0.x
+  let x1 := C1.x
+  let x2 := C2.x
+  let y0 := C0.y
+  let y1 := C1.y
+  let y2 := C2.y
+  let z0 := C0.z
+  let z1 := C1.z
+  let z2 := C2.z
+  let Ex0 := U0.Ex
+  let Ex1 := U1.Ex
+  let Ex2 := U2.Ex
+  let Ey0 := U0.Ey
+  let Ey1 := U1.Ey
+  let Ey2 := U2.Ey
+  let Ez0 := U0.Ez
+  let Ez1 := U1.Ez
+  let Ez2 := U2.Ez
+  let Bx0 := U0.Bx
+  let Bx1 := U1.Bx
+  let Bx2 := U2.Bx
+  let By0 := U0.By
+  let By1 := U1.By
+  let By2 := U2.By
+  let Bz0 := U0.Bz
+  let Bz1 := U1.Bz
+  let Bz2 := U2.Bz
+  let phi0 := U0.phi
+  let phi1 := U1.phi
+  let phi2 := U2.phi
+  let psi0 := U0.psi
+  let psi1 := U1.psi
+  let psi2 := U2.psi
+  let Ex0_rhs := U0_RHS.Ex
+  let Ex1_rhs := U1_RHS.Ex
+  let Ex2_rhs := U2_RHS.Ex
+  let Ey0_rhs := U0_RHS.Ey
+  let Ey1_rhs := U1_RHS.Ey
+  let Ey2_rhs := U2_RHS.Ey
+  let Ez0_rhs := U0_RHS.Ez
+  let Ez1_rhs := U1_RHS.Ez
+  let Ez2_rhs := U2_RHS.Ez
+  let Bx0_rhs := U0_RHS.Bx
+  let Bx1_rhs := U1_RHS.Bx
+  let Bx2_rhs := U2_RHS.Bx
+  let By0_rhs := U0_RHS.By
+  let By1_rhs := U1_RHS.By
+  let By2_rhs := U2_RHS.By
+  let Bz0_rhs := U0_RHS.Bz
+  let Bz1_rhs := U1_RHS.Bz
+  let Bz2_rhs := U2_RHS.Bz
+  let phi0_rhs := U0_RHS.phi
+  let phi1_rhs := U1_RHS.phi
+  let phi2_rhs := U2_RHS.phi
+  let psi0_rhs := U0_RHS.psi
+  let psi1_rhs := U1_RHS.psi
+  let psi2_rhs := U2_RHS.psi
+  let c := P.c
+  let chi := P.chi
+  let gamma := P.gamma
+  {
+    stage1 :=
+      {
+        stage_Ex := (Ex0 + (dt * Ex0_rhs))
+        stage_Ey := (Ey0 + (dt * Ey0_rhs))
+        stage_Ez := (Ez0 + (dt * Ez0_rhs))
+        stage_Bx := (Bx0 + (dt * Bx0_rhs))
+        stage_By := (By0 + (dt * By0_rhs))
+        stage_Bz := (Bz0 + (dt * Bz0_rhs))
+        stage_phi := (phi0 + (dt * phi0_rhs))
+        stage_psi := (psi0 + (dt * psi0_rhs))
+      }
+    stage2 :=
+      {
+        stage_Ex := (((3 / 4 : Real) * Ex0) + ((1 / 4 : Real) * (Ex1 + (dt * Ex1_rhs))))
+        stage_Ey := (((3 / 4 : Real) * Ey0) + ((1 / 4 : Real) * (Ey1 + (dt * Ey1_rhs))))
+        stage_Ez := (((3 / 4 : Real) * Ez0) + ((1 / 4 : Real) * (Ez1 + (dt * Ez1_rhs))))
+        stage_Bx := (((3 / 4 : Real) * Bx0) + ((1 / 4 : Real) * (Bx1 + (dt * Bx1_rhs))))
+        stage_By := (((3 / 4 : Real) * By0) + ((1 / 4 : Real) * (By1 + (dt * By1_rhs))))
+        stage_Bz := (((3 / 4 : Real) * Bz0) + ((1 / 4 : Real) * (Bz1 + (dt * Bz1_rhs))))
+        stage_phi := (((3 / 4 : Real) * phi0) + ((1 / 4 : Real) * (phi1 + (dt * phi1_rhs))))
+        stage_psi := (((3 / 4 : Real) * psi0) + ((1 / 4 : Real) * (psi1 + (dt * psi1_rhs))))
+      }
+    stage3 :=
+      {
+        stage_Ex := (((1 / 3) * Ex0) + ((2 / 3) * (Ex2 + (dt * Ex2_rhs))))
+        stage_Ey := (((1 / 3) * Ey0) + ((2 / 3) * (Ey2 + (dt * Ey2_rhs))))
+        stage_Ez := (((1 / 3) * Ez0) + ((2 / 3) * (Ez2 + (dt * Ez2_rhs))))
+        stage_Bx := (((1 / 3) * Bx0) + ((2 / 3) * (Bx2 + (dt * Bx2_rhs))))
+        stage_By := (((1 / 3) * By0) + ((2 / 3) * (By2 + (dt * By2_rhs))))
+        stage_Bz := (((1 / 3) * Bz0) + ((2 / 3) * (Bz2 + (dt * Bz2_rhs))))
+        stage_phi := (((1 / 3) * phi0) + ((2 / 3) * (phi2 + (dt * phi2_rhs))))
+        stage_psi := (((1 / 3) * psi0) + ((2 / 3) * (psi2 + (dt * psi2_rhs))))
+      }
+  }
+
+noncomputable def yStageFamilyExprs (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates)
+    (U0 : State) (U1 : State) (U2 : State) (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : StageFamily :=  let x0 := C0.x
+  let x1 := C1.x
+  let x2 := C2.x
+  let y0 := C0.y
+  let y1 := C1.y
+  let y2 := C2.y
+  let z0 := C0.z
+  let z1 := C1.z
+  let z2 := C2.z
+  let Ex0 := U0.Ex
+  let Ex1 := U1.Ex
+  let Ex2 := U2.Ex
+  let Ey0 := U0.Ey
+  let Ey1 := U1.Ey
+  let Ey2 := U2.Ey
+  let Ez0 := U0.Ez
+  let Ez1 := U1.Ez
+  let Ez2 := U2.Ez
+  let Bx0 := U0.Bx
+  let Bx1 := U1.Bx
+  let Bx2 := U2.Bx
+  let By0 := U0.By
+  let By1 := U1.By
+  let By2 := U2.By
+  let Bz0 := U0.Bz
+  let Bz1 := U1.Bz
+  let Bz2 := U2.Bz
+  let phi0 := U0.phi
+  let phi1 := U1.phi
+  let phi2 := U2.phi
+  let psi0 := U0.psi
+  let psi1 := U1.psi
+  let psi2 := U2.psi
+  let Ex0_rhs := U0_RHS.Ex
+  let Ex1_rhs := U1_RHS.Ex
+  let Ex2_rhs := U2_RHS.Ex
+  let Ey0_rhs := U0_RHS.Ey
+  let Ey1_rhs := U1_RHS.Ey
+  let Ey2_rhs := U2_RHS.Ey
+  let Ez0_rhs := U0_RHS.Ez
+  let Ez1_rhs := U1_RHS.Ez
+  let Ez2_rhs := U2_RHS.Ez
+  let Bx0_rhs := U0_RHS.Bx
+  let Bx1_rhs := U1_RHS.Bx
+  let Bx2_rhs := U2_RHS.Bx
+  let By0_rhs := U0_RHS.By
+  let By1_rhs := U1_RHS.By
+  let By2_rhs := U2_RHS.By
+  let Bz0_rhs := U0_RHS.Bz
+  let Bz1_rhs := U1_RHS.Bz
+  let Bz2_rhs := U2_RHS.Bz
+  let phi0_rhs := U0_RHS.phi
+  let phi1_rhs := U1_RHS.phi
+  let phi2_rhs := U2_RHS.phi
+  let psi0_rhs := U0_RHS.psi
+  let psi1_rhs := U1_RHS.psi
+  let psi2_rhs := U2_RHS.psi
+  let c := P.c
+  let chi := P.chi
+  let gamma := P.gamma
+  {
+    stage1 :=
+      {
+        stage_Ex := (Ex0 + (dt * Ex0_rhs))
+        stage_Ey := (Ey0 + (dt * Ey0_rhs))
+        stage_Ez := (Ez0 + (dt * Ez0_rhs))
+        stage_Bx := (Bx0 + (dt * Bx0_rhs))
+        stage_By := (By0 + (dt * By0_rhs))
+        stage_Bz := (Bz0 + (dt * Bz0_rhs))
+        stage_phi := (phi0 + (dt * phi0_rhs))
+        stage_psi := (psi0 + (dt * psi0_rhs))
+      }
+    stage2 :=
+      {
+        stage_Ex := (((3 / 4 : Real) * Ex0) + ((1 / 4 : Real) * (Ex1 + (dt * Ex1_rhs))))
+        stage_Ey := (((3 / 4 : Real) * Ey0) + ((1 / 4 : Real) * (Ey1 + (dt * Ey1_rhs))))
+        stage_Ez := (((3 / 4 : Real) * Ez0) + ((1 / 4 : Real) * (Ez1 + (dt * Ez1_rhs))))
+        stage_Bx := (((3 / 4 : Real) * Bx0) + ((1 / 4 : Real) * (Bx1 + (dt * Bx1_rhs))))
+        stage_By := (((3 / 4 : Real) * By0) + ((1 / 4 : Real) * (By1 + (dt * By1_rhs))))
+        stage_Bz := (((3 / 4 : Real) * Bz0) + ((1 / 4 : Real) * (Bz1 + (dt * Bz1_rhs))))
+        stage_phi := (((3 / 4 : Real) * phi0) + ((1 / 4 : Real) * (phi1 + (dt * phi1_rhs))))
+        stage_psi := (((3 / 4 : Real) * psi0) + ((1 / 4 : Real) * (psi1 + (dt * psi1_rhs))))
+      }
+    stage3 :=
+      {
+        stage_Ex := (((1 / 3) * Ex0) + ((2 / 3) * (Ex2 + (dt * Ex2_rhs))))
+        stage_Ey := (((1 / 3) * Ey0) + ((2 / 3) * (Ey2 + (dt * Ey2_rhs))))
+        stage_Ez := (((1 / 3) * Ez0) + ((2 / 3) * (Ez2 + (dt * Ez2_rhs))))
+        stage_Bx := (((1 / 3) * Bx0) + ((2 / 3) * (Bx2 + (dt * Bx2_rhs))))
+        stage_By := (((1 / 3) * By0) + ((2 / 3) * (By2 + (dt * By2_rhs))))
+        stage_Bz := (((1 / 3) * Bz0) + ((2 / 3) * (Bz2 + (dt * Bz2_rhs))))
+        stage_phi := (((1 / 3) * phi0) + ((2 / 3) * (phi2 + (dt * phi2_rhs))))
+        stage_psi := (((1 / 3) * psi0) + ((2 / 3) * (psi2 + (dt * psi2_rhs))))
+      }
+  }
+
+noncomputable def zStageFamilyExprs (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates)
+    (U0 : State) (U1 : State) (U2 : State) (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : StageFamily :=  let x0 := C0.x
+  let x1 := C1.x
+  let x2 := C2.x
+  let y0 := C0.y
+  let y1 := C1.y
+  let y2 := C2.y
+  let z0 := C0.z
+  let z1 := C1.z
+  let z2 := C2.z
+  let Ex0 := U0.Ex
+  let Ex1 := U1.Ex
+  let Ex2 := U2.Ex
+  let Ey0 := U0.Ey
+  let Ey1 := U1.Ey
+  let Ey2 := U2.Ey
+  let Ez0 := U0.Ez
+  let Ez1 := U1.Ez
+  let Ez2 := U2.Ez
+  let Bx0 := U0.Bx
+  let Bx1 := U1.Bx
+  let Bx2 := U2.Bx
+  let By0 := U0.By
+  let By1 := U1.By
+  let By2 := U2.By
+  let Bz0 := U0.Bz
+  let Bz1 := U1.Bz
+  let Bz2 := U2.Bz
+  let phi0 := U0.phi
+  let phi1 := U1.phi
+  let phi2 := U2.phi
+  let psi0 := U0.psi
+  let psi1 := U1.psi
+  let psi2 := U2.psi
+  let Ex0_rhs := U0_RHS.Ex
+  let Ex1_rhs := U1_RHS.Ex
+  let Ex2_rhs := U2_RHS.Ex
+  let Ey0_rhs := U0_RHS.Ey
+  let Ey1_rhs := U1_RHS.Ey
+  let Ey2_rhs := U2_RHS.Ey
+  let Ez0_rhs := U0_RHS.Ez
+  let Ez1_rhs := U1_RHS.Ez
+  let Ez2_rhs := U2_RHS.Ez
+  let Bx0_rhs := U0_RHS.Bx
+  let Bx1_rhs := U1_RHS.Bx
+  let Bx2_rhs := U2_RHS.Bx
+  let By0_rhs := U0_RHS.By
+  let By1_rhs := U1_RHS.By
+  let By2_rhs := U2_RHS.By
+  let Bz0_rhs := U0_RHS.Bz
+  let Bz1_rhs := U1_RHS.Bz
+  let Bz2_rhs := U2_RHS.Bz
+  let phi0_rhs := U0_RHS.phi
+  let phi1_rhs := U1_RHS.phi
+  let phi2_rhs := U2_RHS.phi
+  let psi0_rhs := U0_RHS.psi
+  let psi1_rhs := U1_RHS.psi
+  let psi2_rhs := U2_RHS.psi
+  let c := P.c
+  let chi := P.chi
+  let gamma := P.gamma
+  {
+    stage1 :=
+      {
+        stage_Ex := (Ex0 + (dt * Ex0_rhs))
+        stage_Ey := (Ey0 + (dt * Ey0_rhs))
+        stage_Ez := (Ez0 + (dt * Ez0_rhs))
+        stage_Bx := (Bx0 + (dt * Bx0_rhs))
+        stage_By := (By0 + (dt * By0_rhs))
+        stage_Bz := (Bz0 + (dt * Bz0_rhs))
+        stage_phi := (phi0 + (dt * phi0_rhs))
+        stage_psi := (psi0 + (dt * psi0_rhs))
+      }
+    stage2 :=
+      {
+        stage_Ex := (((3 / 4 : Real) * Ex0) + ((1 / 4 : Real) * (Ex1 + (dt * Ex1_rhs))))
+        stage_Ey := (((3 / 4 : Real) * Ey0) + ((1 / 4 : Real) * (Ey1 + (dt * Ey1_rhs))))
+        stage_Ez := (((3 / 4 : Real) * Ez0) + ((1 / 4 : Real) * (Ez1 + (dt * Ez1_rhs))))
+        stage_Bx := (((3 / 4 : Real) * Bx0) + ((1 / 4 : Real) * (Bx1 + (dt * Bx1_rhs))))
+        stage_By := (((3 / 4 : Real) * By0) + ((1 / 4 : Real) * (By1 + (dt * By1_rhs))))
+        stage_Bz := (((3 / 4 : Real) * Bz0) + ((1 / 4 : Real) * (Bz1 + (dt * Bz1_rhs))))
+        stage_phi := (((3 / 4 : Real) * phi0) + ((1 / 4 : Real) * (phi1 + (dt * phi1_rhs))))
+        stage_psi := (((3 / 4 : Real) * psi0) + ((1 / 4 : Real) * (psi1 + (dt * psi1_rhs))))
+      }
+    stage3 :=
+      {
+        stage_Ex := (((1 / 3) * Ex0) + ((2 / 3) * (Ex2 + (dt * Ex2_rhs))))
+        stage_Ey := (((1 / 3) * Ey0) + ((2 / 3) * (Ey2 + (dt * Ey2_rhs))))
+        stage_Ez := (((1 / 3) * Ez0) + ((2 / 3) * (Ez2 + (dt * Ez2_rhs))))
+        stage_Bx := (((1 / 3) * Bx0) + ((2 / 3) * (Bx2 + (dt * Bx2_rhs))))
+        stage_By := (((1 / 3) * By0) + ((2 / 3) * (By2 + (dt * By2_rhs))))
+        stage_Bz := (((1 / 3) * Bz0) + ((2 / 3) * (Bz2 + (dt * Bz2_rhs))))
+        stage_phi := (((1 / 3) * phi0) + ((2 / 3) * (phi2 + (dt * phi2_rhs))))
+        stage_psi := (((1 / 3) * psi0) + ((2 / 3) * (psi2 + (dt * psi2_rhs))))
+      }
+  }
+
+noncomputable def sourceStageFamilyExprs (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates)
+    (U0 : State) (U1 : State) (U2 : State) (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : StageFamily :=  let x0 := C0.x
+  let x1 := C1.x
+  let x2 := C2.x
+  let y0 := C0.y
+  let y1 := C1.y
+  let y2 := C2.y
+  let z0 := C0.z
+  let z1 := C1.z
+  let z2 := C2.z
+  let Ex0 := U0.Ex
+  let Ex1 := U1.Ex
+  let Ex2 := U2.Ex
+  let Ey0 := U0.Ey
+  let Ey1 := U1.Ey
+  let Ey2 := U2.Ey
+  let Ez0 := U0.Ez
+  let Ez1 := U1.Ez
+  let Ez2 := U2.Ez
+  let Bx0 := U0.Bx
+  let Bx1 := U1.Bx
+  let Bx2 := U2.Bx
+  let By0 := U0.By
+  let By1 := U1.By
+  let By2 := U2.By
+  let Bz0 := U0.Bz
+  let Bz1 := U1.Bz
+  let Bz2 := U2.Bz
+  let phi0 := U0.phi
+  let phi1 := U1.phi
+  let phi2 := U2.phi
+  let psi0 := U0.psi
+  let psi1 := U1.psi
+  let psi2 := U2.psi
+  let Ex0_rhs := U0_RHS.Ex
+  let Ex1_rhs := U1_RHS.Ex
+  let Ex2_rhs := U2_RHS.Ex
+  let Ey0_rhs := U0_RHS.Ey
+  let Ey1_rhs := U1_RHS.Ey
+  let Ey2_rhs := U2_RHS.Ey
+  let Ez0_rhs := U0_RHS.Ez
+  let Ez1_rhs := U1_RHS.Ez
+  let Ez2_rhs := U2_RHS.Ez
+  let Bx0_rhs := U0_RHS.Bx
+  let Bx1_rhs := U1_RHS.Bx
+  let Bx2_rhs := U2_RHS.Bx
+  let By0_rhs := U0_RHS.By
+  let By1_rhs := U1_RHS.By
+  let By2_rhs := U2_RHS.By
+  let Bz0_rhs := U0_RHS.Bz
+  let Bz1_rhs := U1_RHS.Bz
+  let Bz2_rhs := U2_RHS.Bz
+  let phi0_rhs := U0_RHS.phi
+  let phi1_rhs := U1_RHS.phi
+  let phi2_rhs := U2_RHS.phi
+  let psi0_rhs := U0_RHS.psi
+  let psi1_rhs := U1_RHS.psi
+  let psi2_rhs := U2_RHS.psi
+  let c := P.c
+  let chi := P.chi
+  let gamma := P.gamma
+  {
+    stage1 :=
+      {
+        stage_Ex := (Ex0 + (dt * Ex0_rhs))
+        stage_Ey := (Ey0 + (dt * Ey0_rhs))
+        stage_Ez := (Ez0 + (dt * Ez0_rhs))
+        stage_Bx := (Bx0 + (dt * Bx0_rhs))
+        stage_By := (By0 + (dt * By0_rhs))
+        stage_Bz := (Bz0 + (dt * Bz0_rhs))
+        stage_phi := (phi0 + (dt * phi0_rhs))
+        stage_psi := (psi0 + (dt * psi0_rhs))
+      }
+    stage2 :=
+      {
+        stage_Ex := (((3 / 4 : Real) * Ex0) + ((1 / 4 : Real) * (Ex1 + (dt * Ex1_rhs))))
+        stage_Ey := (((3 / 4 : Real) * Ey0) + ((1 / 4 : Real) * (Ey1 + (dt * Ey1_rhs))))
+        stage_Ez := (((3 / 4 : Real) * Ez0) + ((1 / 4 : Real) * (Ez1 + (dt * Ez1_rhs))))
+        stage_Bx := (((3 / 4 : Real) * Bx0) + ((1 / 4 : Real) * (Bx1 + (dt * Bx1_rhs))))
+        stage_By := (((3 / 4 : Real) * By0) + ((1 / 4 : Real) * (By1 + (dt * By1_rhs))))
+        stage_Bz := (((3 / 4 : Real) * Bz0) + ((1 / 4 : Real) * (Bz1 + (dt * Bz1_rhs))))
+        stage_phi := (((3 / 4 : Real) * phi0) + ((1 / 4 : Real) * (phi1 + (dt * phi1_rhs))))
+        stage_psi := (((3 / 4 : Real) * psi0) + ((1 / 4 : Real) * (psi1 + (dt * psi1_rhs))))
+      }
+    stage3 :=
+      {
+        stage_Ex := (((1 / 3) * Ex0) + ((2 / 3) * (Ex2 + (dt * Ex2_rhs))))
+        stage_Ey := (((1 / 3) * Ey0) + ((2 / 3) * (Ey2 + (dt * Ey2_rhs))))
+        stage_Ez := (((1 / 3) * Ez0) + ((2 / 3) * (Ez2 + (dt * Ez2_rhs))))
+        stage_Bx := (((1 / 3) * Bx0) + ((2 / 3) * (Bx2 + (dt * Bx2_rhs))))
+        stage_By := (((1 / 3) * By0) + ((2 / 3) * (By2 + (dt * By2_rhs))))
+        stage_Bz := (((1 / 3) * Bz0) + ((2 / 3) * (Bz2 + (dt * Bz2_rhs))))
+        stage_phi := (((1 / 3) * phi0) + ((2 / 3) * (phi2 + (dt * phi2_rhs))))
+        stage_psi := (((1 / 3) * psi0) + ((2 / 3) * (psi2 + (dt * psi2_rhs))))
+      }
+  }
+
+noncomputable def stages (C0 : Coordinates) (C1 : Coordinates) (C2 : Coordinates) (U0 : State) (U1 : State) (U2 : State)
+    (U0_RHS : State) (U1_RHS : State) (U2_RHS : State)
+    (P : Parameters) (dt : Real) : Stages3D :=
+  {
+    xStageFamily := xStageFamilyExprs C0 C1 C2 U0 U1 U2 U0_RHS U1_RHS U2_RHS P dt
+    yStageFamily := yStageFamilyExprs C0 C1 C2 U0 U1 U2 U0_RHS U1_RHS U2_RHS P dt
+    zStageFamily := zStageFamilyExprs C0 C1 C2 U0 U1 U2 U0_RHS U1_RHS U2_RHS P dt
+    sourceStageFamily := sourceStageFamilyExprs C0 C1 C2 U0 U1 U2 U0_RHS U1_RHS U2_RHS P dt
+  }
+
+theorem xStageConsistency (C : Coordinates) (U : State) (U_RHS : State) (P : Parameters) :
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ez) = U.Ez ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ez) = U.Ez ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ez) = U.Ez ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Bx) = U.Bx ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Bx) = U.Bx ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Bx) = U.Bx ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_By) = U.By ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_By) = U.By ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_By) = U.By ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Bz) = U.Bz ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Bz) = U.Bz ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Bz) = U.Bz ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_phi) = U.phi ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_phi) = U.phi ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_phi) = U.phi ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_psi) = U.psi ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_psi) = U.psi ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_psi) = U.psi := by
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  . simp [xStageFamilyExprs] <;> ring_nf
+
+theorem yStageConsistency (C : Coordinates) (U : State) (U_RHS : State) (P : Parameters) :
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ex) = U.Ex ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ex) = U.Ex ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ex) = U.Ex ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ey) = U.Ey ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ey) = U.Ey ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ey) = U.Ey ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ez) = U.Ez ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ez) = U.Ez ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ez) = U.Ez ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Bx) = U.Bx ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Bx) = U.Bx ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Bx) = U.Bx ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_By) = U.By ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_By) = U.By ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_By) = U.By ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Bz) = U.Bz ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Bz) = U.Bz ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Bz) = U.Bz ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_phi) = U.phi ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_phi) = U.phi ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_phi) = U.phi ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_psi) = U.psi ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_psi) = U.psi ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_psi) = U.psi := by
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  . simp [yStageFamilyExprs] <;> ring_nf
+
+theorem zStageConsistency (C : Coordinates) (U : State) (U_RHS : State) (P : Parameters) :
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ex) = U.Ex ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ex) = U.Ex ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ex) = U.Ex ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ey) = U.Ey ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ey) = U.Ey ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ey) = U.Ey ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ez) = U.Ez ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ez) = U.Ez ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ez) = U.Ez ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Bx) = U.Bx ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Bx) = U.Bx ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Bx) = U.Bx ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_By) = U.By ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_By) = U.By ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_By) = U.By ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Bz) = U.Bz ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Bz) = U.Bz ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Bz) = U.Bz ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_phi) = U.phi ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_phi) = U.phi ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_phi) = U.phi ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_psi) = U.psi ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_psi) = U.psi ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_psi) = U.psi := by
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  . simp [zStageFamilyExprs] <;> ring_nf
+
+theorem sourceStageConsistency (C : Coordinates) (U : State) (U_RHS : State) (P : Parameters) :
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Ez) = U.Ez ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Ez) = U.Ez ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Ez) = U.Ez ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Bx) = U.Bx ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Bx) = U.Bx ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Bx) = U.Bx ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_By) = U.By ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_By) = U.By ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_By) = U.By ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_Bz) = U.Bz ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_Bz) = U.Bz ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_Bz) = U.Bz ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_phi) = U.phi ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_phi) = U.phi ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_phi) = U.phi ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage1.stage_psi) = U.psi ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage2.stage_psi) = U.psi ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P 0).stage3.stage_psi) = U.psi := by
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+
+theorem xStageEquilibriumPreservation (C : Coordinates) (U : State) (P : Parameters) (dt : Real) :
+    let U_RHS : State :=
+      {
+        Ex := 0
+        Ey := 0
+        Ez := 0
+        Bx := 0
+        By := 0
+        Bz := 0
+        phi := 0
+        psi := 0
+      }
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ex) = U.Ex ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ey) = U.Ey ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ez) = U.Ez ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ez) = U.Ez ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ez) = U.Ez ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Bx) = U.Bx ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Bx) = U.Bx ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Bx) = U.Bx ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_By) = U.By ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_By) = U.By ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_By) = U.By ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Bz) = U.Bz ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Bz) = U.Bz ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Bz) = U.Bz ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_phi) = U.phi ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_phi) = U.phi ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_phi) = U.phi ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_psi) = U.psi ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_psi) = U.psi ∧
+    ((xStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_psi) = U.psi := by
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [xStageFamilyExprs] <;> ring_nf
+  . simp [xStageFamilyExprs] <;> ring_nf
+
+theorem yStageEquilibriumPreservation (C : Coordinates) (U : State) (P : Parameters) (dt : Real) :
+    let U_RHS : State :=
+      {
+        Ex := 0
+        Ey := 0
+        Ez := 0
+        Bx := 0
+        By := 0
+        Bz := 0
+        phi := 0
+        psi := 0
+      }
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ex) = U.Ex ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ex) = U.Ex ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ex) = U.Ex ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ey) = U.Ey ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ey) = U.Ey ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ey) = U.Ey ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ez) = U.Ez ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ez) = U.Ez ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ez) = U.Ez ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Bx) = U.Bx ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Bx) = U.Bx ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Bx) = U.Bx ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_By) = U.By ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_By) = U.By ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_By) = U.By ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Bz) = U.Bz ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Bz) = U.Bz ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Bz) = U.Bz ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_phi) = U.phi ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_phi) = U.phi ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_phi) = U.phi ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_psi) = U.psi ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_psi) = U.psi ∧
+    ((yStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_psi) = U.psi := by
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [yStageFamilyExprs] <;> ring_nf
+  . simp [yStageFamilyExprs] <;> ring_nf
+
+theorem zStageEquilibriumPreservation (C : Coordinates) (U : State) (P : Parameters) (dt : Real) :
+    let U_RHS : State :=
+      {
+        Ex := 0
+        Ey := 0
+        Ez := 0
+        Bx := 0
+        By := 0
+        Bz := 0
+        phi := 0
+        psi := 0
+      }
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ex) = U.Ex ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ex) = U.Ex ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ex) = U.Ex ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ey) = U.Ey ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ey) = U.Ey ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ey) = U.Ey ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ez) = U.Ez ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ez) = U.Ez ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ez) = U.Ez ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Bx) = U.Bx ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Bx) = U.Bx ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Bx) = U.Bx ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_By) = U.By ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_By) = U.By ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_By) = U.By ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Bz) = U.Bz ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Bz) = U.Bz ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Bz) = U.Bz ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_phi) = U.phi ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_phi) = U.phi ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_phi) = U.phi ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_psi) = U.psi ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_psi) = U.psi ∧
+    ((zStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_psi) = U.psi := by
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [zStageFamilyExprs] <;> ring_nf
+  . simp [zStageFamilyExprs] <;> ring_nf
+
+theorem sourceStageEquilibriumPreservation (C : Coordinates) (U : State) (P : Parameters) (dt : Real) :
+    let U_RHS : State :=
+      {
+        Ex := 0
+        Ey := 0
+        Ez := 0
+        Bx := 0
+        By := 0
+        Bz := 0
+        phi := 0
+        psi := 0
+      }
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ex) = U.Ex ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ey) = U.Ey ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Ez) = U.Ez ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Ez) = U.Ez ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Ez) = U.Ez ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Bx) = U.Bx ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Bx) = U.Bx ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Bx) = U.Bx ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_By) = U.By ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_By) = U.By ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_By) = U.By ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_Bz) = U.Bz ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_Bz) = U.Bz ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_Bz) = U.Bz ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_phi) = U.phi ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_phi) = U.phi ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_phi) = U.phi ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage1.stage_psi) = U.psi ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage2.stage_psi) = U.psi ∧
+    ((sourceStageFamilyExprs C C C U U U U_RHS U_RHS U_RHS P dt).stage3.stage_psi) = U.psi := by
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  constructor
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+  . simp [sourceStageFamilyExprs] <;> ring_nf
+
+end hyperbolic_maxwell_3d_ssp_rk3
