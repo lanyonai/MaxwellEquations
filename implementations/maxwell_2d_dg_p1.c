@@ -1675,38 +1675,38 @@ maxwell_2d_p1_modal_dg_evaluate_reference(const double xi, const double eta, con
 
   U_eval->Ex = 
     (dg_state->dg_state_Ex_0 * x_basis.dg_basis_0 * y_basis.dg_basis_0) + 
-    (dg_state->dg_state_Ex_1 * x_basis.dg_basis_0 * y_basis.dg_basis_1) + 
-    (dg_state->dg_state_Ex_2 * x_basis.dg_basis_1 * y_basis.dg_basis_0) + 
+    (dg_state->dg_state_Ex_1 * x_basis.dg_basis_1 * y_basis.dg_basis_0) +
+    (dg_state->dg_state_Ex_2 * x_basis.dg_basis_0 * y_basis.dg_basis_1) +
     (dg_state->dg_state_Ex_3 * x_basis.dg_basis_1 * y_basis.dg_basis_1);
 
   U_eval->Ey = 
     (dg_state->dg_state_Ey_0 * x_basis.dg_basis_0 * y_basis.dg_basis_0) + 
-    (dg_state->dg_state_Ey_1 * x_basis.dg_basis_0 * y_basis.dg_basis_1) + 
-    (dg_state->dg_state_Ey_2 * x_basis.dg_basis_1 * y_basis.dg_basis_0) + 
+    (dg_state->dg_state_Ey_1 * x_basis.dg_basis_1 * y_basis.dg_basis_0) +
+    (dg_state->dg_state_Ey_2 * x_basis.dg_basis_0 * y_basis.dg_basis_1) +
     (dg_state->dg_state_Ey_3 * x_basis.dg_basis_1 * y_basis.dg_basis_1);
 
   U_eval->Ez = 
     (dg_state->dg_state_Ez_0 * x_basis.dg_basis_0 * y_basis.dg_basis_0) + 
-    (dg_state->dg_state_Ez_1 * x_basis.dg_basis_0 * y_basis.dg_basis_1) + 
-    (dg_state->dg_state_Ez_2 * x_basis.dg_basis_1 * y_basis.dg_basis_0) + 
+    (dg_state->dg_state_Ez_1 * x_basis.dg_basis_1 * y_basis.dg_basis_0) +
+    (dg_state->dg_state_Ez_2 * x_basis.dg_basis_0 * y_basis.dg_basis_1) +
     (dg_state->dg_state_Ez_3 * x_basis.dg_basis_1 * y_basis.dg_basis_1);
 
   U_eval->Bx = 
     (dg_state->dg_state_Bx_0 * x_basis.dg_basis_0 * y_basis.dg_basis_0) + 
-    (dg_state->dg_state_Bx_1 * x_basis.dg_basis_0 * y_basis.dg_basis_1) + 
-    (dg_state->dg_state_Bx_2 * x_basis.dg_basis_1 * y_basis.dg_basis_0) + 
+    (dg_state->dg_state_Bx_1 * x_basis.dg_basis_1 * y_basis.dg_basis_0) +
+    (dg_state->dg_state_Bx_2 * x_basis.dg_basis_0 * y_basis.dg_basis_1) +
     (dg_state->dg_state_Bx_3 * x_basis.dg_basis_1 * y_basis.dg_basis_1);
 
   U_eval->By = 
     (dg_state->dg_state_By_0 * x_basis.dg_basis_0 * y_basis.dg_basis_0) + 
-    (dg_state->dg_state_By_1 * x_basis.dg_basis_0 * y_basis.dg_basis_1) + 
-    (dg_state->dg_state_By_2 * x_basis.dg_basis_1 * y_basis.dg_basis_0) + 
+    (dg_state->dg_state_By_1 * x_basis.dg_basis_1 * y_basis.dg_basis_0) +
+    (dg_state->dg_state_By_2 * x_basis.dg_basis_0 * y_basis.dg_basis_1) +
     (dg_state->dg_state_By_3 * x_basis.dg_basis_1 * y_basis.dg_basis_1);
 
   U_eval->Bz = 
     (dg_state->dg_state_Bz_0 * x_basis.dg_basis_0 * y_basis.dg_basis_0) + 
-    (dg_state->dg_state_Bz_1 * x_basis.dg_basis_0 * y_basis.dg_basis_1) + 
-    (dg_state->dg_state_Bz_2 * x_basis.dg_basis_1 * y_basis.dg_basis_0) + 
+    (dg_state->dg_state_Bz_1 * x_basis.dg_basis_1 * y_basis.dg_basis_0) +
+    (dg_state->dg_state_Bz_2 * x_basis.dg_basis_0 * y_basis.dg_basis_1) +
     (dg_state->dg_state_Bz_3 * x_basis.dg_basis_1 * y_basis.dg_basis_1);
 }
 
